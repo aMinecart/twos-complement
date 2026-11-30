@@ -41,7 +41,7 @@ public abstract class Weapon : MonoBehaviour
     public void Initialize(HealthTracker owner, Transform origin)
     {
         ownerHealth = owner;
-        firingOriginTransform = origin;
+        if(firingOriginTransform == null) firingOriginTransform = origin;
     }
 
     public void ModifyFireRate(float multiplier)
