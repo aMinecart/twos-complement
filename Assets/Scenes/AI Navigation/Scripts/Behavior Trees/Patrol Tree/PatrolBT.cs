@@ -6,7 +6,7 @@ using System.Collections.Generic;
 public class PatrolBT : TreeSetup
 {
     private GameObject player;
-    public UnityEngine.Transform[] waypoints;
+    //public UnityEngine.Transform[] waypoints;
     public float visionRange;
     public float attackRange;
     public float visionAngle = 45f;
