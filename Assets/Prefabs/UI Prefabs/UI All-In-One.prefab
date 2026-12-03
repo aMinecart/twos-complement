@@ -713,6 +713,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: ActivePlayUI
       objectReference: {fileID: 0}
+    - target: {fileID: 2948219075764811494, guid: 8752a776e09a2134ca4cc41739e32c97, type: 3}
+      propertyPath: m_Type
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2948219075764811494, guid: 8752a776e09a2134ca4cc41739e32c97, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+    - target: {fileID: 2948219075764811494, guid: 8752a776e09a2134ca4cc41739e32c97, type: 3}
+      propertyPath: m_FillMethod
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8281964770476976814, guid: 8752a776e09a2134ca4cc41739e32c97, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0

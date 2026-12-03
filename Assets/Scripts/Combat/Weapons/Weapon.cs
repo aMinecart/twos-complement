@@ -95,4 +95,11 @@ public abstract class Weapon : MonoBehaviour
     //{
     //    EnemyHit?.Invoke();
     //}
+
+    public void ApplyStats(float newDamage, float newFireInterval, float newRange)
+    {
+        damage = newDamage; 
+        fireRate = newFireInterval;
+        range = newRange; 
+    }
 }
