@@ -14,13 +14,16 @@ public class MovementController : MonoBehaviour
     public Vector2 lookInputDir { get; private set; } = Vector2.zero;
     private bool attemptJump = false;
     private bool attemptDash = false;
+    private bool holdCrouch = false;
 
     // player status variables
     public bool grounded { get; private set; } = false;
     public bool inCrouch { get; private set; } = false;
-    
+    public bool inSlide => (grounded && inCrouch && rb.linearVelocity.magnitude >= playerStats.min_slide_speed);
+
     public float timeToDashEnd { get; private set; } = 0.0f;
     public bool inDash => (timeToDashEnd > 0);
+    
     public int currAirJumps { get; private set; } = 0;
 
     // inputs to collision detection system
@@ -30,8 +33,9 @@ public class MovementController : MonoBehaviour
     // relevant player components
     private Rigidbody rb;
     private CapsuleCollider capsuleCollider;
-    private StatsManager playerStats;
+    public StatsManager playerStats { get; private set; }
     [SerializeField] private GameObject itemOrigin;
+    private CameraController playerCamera;
 
     public void OnMove(InputAction.CallbackContext context)
     {
@@ -77,6 +81,19 @@ public class MovementController : MonoBehaviour
         }
     }
 
+    public void OnCrouch(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            holdCrouch = true;
+        }
+
+        if (context.canceled)
+        {
+            holdCrouch = false;
+        }
+    }
+
     void Awake()
     {
         groundMask = LayerMask.GetMask("Terrain");
@@ -88,6 +105,7 @@ public class MovementController : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         capsuleCollider = GetComponent<CapsuleCollider>();
         playerStats = GetComponent<StatsManager>();
+        playerCamera = GetComponentInChildren<CameraController>();
     }
 
     // FixedUpdate is called once per fixed framerate frame
@@ -131,6 +149,13 @@ public class MovementController : MonoBehaviour
                 minStopSpeed: playerStats.min_stop_speed
             );
 
+            // check if player is crouching
+            if (inCrouch)
+            {
+                // limit player max move speed
+                maxMoveSpeed *= playerStats.crouch_speed_penalty;
+            }
+
             currAirJumps = 0;
         }
         else // modify player constants for airborne movement
@@ -150,6 +175,18 @@ public class MovementController : MonoBehaviour
             accelRate: accelRate,
             maxSpeed: maxMoveSpeed
         );
+
+        // update player hitbox if player meest crouch requirements
+        if (holdCrouch && !inCrouch)
+        {
+            Crouch(onGround: grounded);
+            inCrouch = true;
+        }
+        else if (!holdCrouch && inCrouch)
+        {
+            Uncrouch(onGround: grounded);
+            inCrouch = false;
+        }
 
         // apply jump force if player meets jump requirements
         if (attemptJump && (grounded || currAirJumps < maxAirJumps))
@@ -171,7 +208,7 @@ public class MovementController : MonoBehaviour
         // apply dash force if player meets dash requirements
         if (attemptDash && !inDash)
         {
-            // apply dash force dynamically based on if airborne
+            // apply dash force dynamically based on if player is touching the ground
             rb.linearVelocity = PlayerPhysics.ApplyDashForce(
                 currVelocity: rb.linearVelocity,
                 dashDir: wishDir,
@@ -206,16 +243,43 @@ public class MovementController : MonoBehaviour
     private IEnumerator HandleDashTimer(float startTime, float duration)
     {
         float endTime = startTime + duration;
-        float tolerance = 10 * Mathf.Epsilon;
+        float tolerance = 100 * Mathf.Epsilon;
 
         while (Time.fixedTime + tolerance < endTime)
         {
             timeToDashEnd = endTime - startTime;
-            print($"Time to next dash: {endTime - Time.fixedTime}");
+            // print($"Time to next dash: {endTime - Time.fixedTime}");
             yield return new WaitForFixedUpdate();
         }
 
         timeToDashEnd = 0.0f;
+    }
+
+    private void Crouch(bool onGround)
+    {
+        capsuleCollider.height /= 2;
+
+        float yOffset = (onGround ? -1 : 1) * capsuleCollider.height / 2;
+        shiftComponents(new Vector3(0, yOffset, 0));
+    }
+
+    private void Uncrouch(bool onGround)
+    {
+        float yOffset = (onGround ? 1 : -1) * capsuleCollider.height / 2;
+        playerCamera.offset.y += yOffset;
+
+        capsuleCollider.center = Vector3.zero;
+
+        capsuleCollider.height *= 2;
+    }
+
+    private void shiftComponents(Vector3 offset)
+    {
+        capsuleCollider.center = new Vector3(capsuleCollider.center.x + offset.x,
+                                             capsuleCollider.center.y + offset.y,
+                                             capsuleCollider.center.z + offset.z);
+
+        playerCamera.offset += offset;
     }
 
     /*
