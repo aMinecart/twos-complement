@@ -778,6 +778,34 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 520984448930274039}
     m_Modifications:
+    - target: {fileID: 814376572777233718, guid: c9ffa0823a189cf419c61e22507afd05, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 814376572777233718, guid: c9ffa0823a189cf419c61e22507afd05, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 814376572777233718, guid: c9ffa0823a189cf419c61e22507afd05, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 814376572777233718, guid: c9ffa0823a189cf419c61e22507afd05, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 814376572777233718, guid: c9ffa0823a189cf419c61e22507afd05, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 814376572777233718, guid: c9ffa0823a189cf419c61e22507afd05, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 814376572777233718, guid: c9ffa0823a189cf419c61e22507afd05, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1225650038118526984, guid: c9ffa0823a189cf419c61e22507afd05, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -890,6 +918,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3231227770391184667, guid: c9ffa0823a189cf419c61e22507afd05, type: 3}
+      propertyPath: deleteSaveOnDeath
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3930792758395679741, guid: c9ffa0823a189cf419c61e22507afd05, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -916,7 +948,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4896676644836887763, guid: c9ffa0823a189cf419c61e22507afd05, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5107416311156718951, guid: c9ffa0823a189cf419c61e22507afd05, type: 3}
       propertyPath: m_IsActive
@@ -934,6 +966,30 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 201.00002
       objectReference: {fileID: 0}
+    - target: {fileID: 7513843683644325240, guid: c9ffa0823a189cf419c61e22507afd05, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7513843683644325240, guid: c9ffa0823a189cf419c61e22507afd05, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7513843683644325240, guid: c9ffa0823a189cf419c61e22507afd05, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7513843683644325240, guid: c9ffa0823a189cf419c61e22507afd05, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7513843683644325240, guid: c9ffa0823a189cf419c61e22507afd05, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7513843683644325240, guid: c9ffa0823a189cf419c61e22507afd05, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7623124728870199651, guid: c9ffa0823a189cf419c61e22507afd05, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 98
@@ -942,7 +998,7 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 5684750429719197951, guid: c9ffa0823a189cf419c61e22507afd05, type: 3}
-      insertIndex: 1
+      insertIndex: -1
       addedObject: {fileID: 7300136737902535605}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c9ffa0823a189cf419c61e22507afd05, type: 3}

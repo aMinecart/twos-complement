@@ -65,6 +65,10 @@ public abstract class Weapon : MonoBehaviour
     // Shared cooldown check
     protected bool CanAttack()
     {
+        if (GameManager.instance != null && GameManager.instance.CurrentState != GameManager.GameState.Playing)
+        {
+            return false;
+        }
         return CanUseWeapon() && Time.time >= nextAttackTime;
     }
 
