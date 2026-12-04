@@ -68,6 +68,10 @@ public abstract class Weapon : MonoBehaviour
     // Shared cooldown check
     protected bool CanAttack()
     {
+        if (GameManager.instance != null && GameManager.instance.CurrentState != GameManager.GameState.Playing)
+        {
+            return false;
+        }
         return CanUseWeapon() && Time.time >= nextAttackTime;
     }
 
@@ -98,6 +102,13 @@ public abstract class Weapon : MonoBehaviour
     //{
     //    EnemyHit?.Invoke();
     //}
+
+    public void ApplyStats(float newDamage, float newFireInterval, float newRange)
+    {
+        damage = newDamage; 
+        fireRate = newFireInterval;
+        range = newRange; 
+    }
 
 
     //For moving the weapons with the camera

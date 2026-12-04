@@ -11,6 +11,11 @@ public class PlayerHealthUI : MonoBehaviour
     [Header("Player Reference")]
     [SerializeField] private HealthTracker playerHealth;
 
+    [Header("Animation")]
+    [SerializeField] private float smoothSpeed = 8f; 
+    private float targetFill = 1f; 
+    private float displayedFill = 1f; 
+
     /*//temporary testing to ensure that the health bar decreases correctly!
     [Header("Temporary UI Testing")]
     [SerializeField] private bool testHealthBar = true; 
@@ -67,7 +72,7 @@ public class PlayerHealthUI : MonoBehaviour
         float percentage = maxHealth > 0f ? Mathf.Clamp01(currentHealth / maxHealth) : 0f;
         if(healthBarFill != null)
         {
-            healthBarFill.fillAmount = percentage;
+            targetFill = percentage; 
             if (percentage > 0.6f)
             {
                 healthBarFill.color = new Color32(34,197,94,255); //healthy 
@@ -126,4 +131,14 @@ public class PlayerHealthUI : MonoBehaviour
             }
         }
     }*/
+
+    private void Update()
+    {
+        if(healthBarFill == null)
+        {
+            return;
+        }
+        displayedFill = Mathf.MoveTowards(displayedFill, targetFill, smoothSpeed * 0.1f * Time.unscaledDeltaTime * 10f); 
+        healthBarFill.fillAmount = displayedFill; 
+    }
 }

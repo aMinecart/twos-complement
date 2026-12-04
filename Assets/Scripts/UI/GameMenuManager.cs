@@ -1,4 +1,4 @@
-using UnityEngine;
+   using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
@@ -13,7 +13,7 @@ public class GameMenuManager : MonoBehaviour
     [SerializeField] private GameObject pauseMenuPanel;
     [SerializeField] private PlayerSpawnManager spawnManager;
 
-       [Tooltip("Scene to load after Save & Quit. Leave empty (or not in Build Profiles) to quit the application instead.")]
+    [Tooltip("Scene to load after Save & Quit. Leave empty (or not in Build Profiles) to quit the application instead.")]
     [SerializeField] private string mainMenuScene = "MainMenu";
 
     public static bool IsPaused {get; private set; }
@@ -32,9 +32,31 @@ public class GameMenuManager : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
-        if(Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+        if (Keyboard.current == null)
+        {
+            return; 
+        }
+
+        if(Keyboard.current.escapeKey.wasPressedThisFrame)
         {
             SetPaused(!IsPaused);
+            return;
+        }
+
+        //these keys are for ONLY when the menu is open!
+        if (!IsPaused)
+        {
+            return; 
+        }
+
+        if (Keyboard.current.rKey.wasPressedThisFrame)
+        {
+            Resume(); 
+        }
+
+       else if (Keyboard.current.qKey.wasPressedThisFrame)
+        {
+            SaveAndQuit();
         }
     }
 
