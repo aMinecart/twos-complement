@@ -6,13 +6,19 @@ public static class PlayerPhysics
     public const float BASE_ACCEL_RATE = 5.6f;
     public const float BASE_MAX_SPEED = 5.715f;
     public const float BASE_MIN_STOP_SPEED = 1.905f;
-    public const float BASE_FRICTION_RATE = 4.8f;
+    public const float BASE_FRICTION_RATE = 4.8f * 1.1f;
     public const float BASE_GRAVITY_ACCEL = 15.24f;
     public const float BASE_GRAVITY_MULTIPLIER = 1.0f;
     public const float BASE_AIR_REDUCTION_FACTOR = 0.1f;
-    public const float BASE_JUMP_HEIGHT = 0.1677050983f;
+    public const float BASE_CROUCH_SPEED_PENALTY = 0.5f;
+    public const float BASE_JUMP_HEIGHT = 0.1677050983f * 2.5f;
+    public const float BASE_AIR_JUMP_STRENGTH_BONUS = 1.75f;
     public const float BASE_FLOAT_STRENGTH = 0.1f;
-    public const float BASE_DASH_SPEED = 2.0f * BASE_MAX_SPEED;
+    public const float BASE_DASH_SPEED = 8.3f;
+    public const float BASE_DASH_DISTANCE = 5.644f;
+    public const float BASE_MAX_DASH_SPEED = 8.9f;
+    public const float BASE_MIN_SLIDE_SPEED = 3.0f;
+    public const float BASE_SLIDE_FRICTION_MULTIPLIER = 0.15f;
 
 
     // basic physics functions
@@ -50,31 +56,31 @@ public static class PlayerPhysics
         return currVelocity + accelSpeed * (Vector3)accelDir;
     }
 
-    public static Vector3 ApplyJumpForce(Vector3 currVelocity, float jumpHeight, float gravityAccel, float gravityMultiplier = 1.0f)
+    public static Vector3 Redirect(Vector3 currVelocity, VectorNorm3 accelDir, float angularAccelRate)
     {
-        currVelocity.y = 2 * gravityAccel * gravityMultiplier * jumpHeight;
+        // MonoBehaviour.print(Vector3.RotateTowards(currVelocity, accelDir, angularAccelRate * Time.fixedDeltaTime, 0.0f) - currVelocity);
+        return Vector3.RotateTowards(currVelocity, accelDir, angularAccelRate * Time.fixedDeltaTime, 0.0f);
+    }
+
+    public static Vector3 ApplyVerticalForce(Vector3 currVelocity, float forceStrength, float gravityAccel, float gravityMultiplier = 1.0f)
+    {
+        currVelocity.y = forceStrength * gravityAccel * gravityMultiplier;
         return currVelocity;
     }
 
-    public static Vector3 ApplyFloatForce(Vector3 currVelocity, float floatStrengh, float gravityAccel, float gravityMultiplier = 1.0f)
-    {
-        currVelocity.y = floatStrengh * gravityAccel * gravityMultiplier;
-        return currVelocity;
-    }
-
-    public static Vector3 ApplyDashForce(Vector3 currVelocity, VectorNorm3 dashDir, float dashSpeed, float relativeDistance = 1.0f, bool asImpulse = false)
+    public static Vector3 ApplyDashForce(Vector3 currVelocity, VectorNorm3 dashDir, float dashSpeed, float maxDashSpeed, bool asImpulse = false)
     {
         if (!asImpulse)
         {
-            return dashSpeed * (Vector3)dashDir;
+            return Mathf.Max(dashSpeed, maxDashSpeed) * (Vector3)dashDir;
         }
 
         float projSpeed = Vector3.Dot(currVelocity, dashDir);
-        if (projSpeed > dashSpeed)
+        if (projSpeed + dashSpeed > maxDashSpeed)
         {
-            projSpeed = Mathf.Max(dashSpeed - projSpeed, 0);
+            dashSpeed = Mathf.Max(maxDashSpeed - projSpeed, 0);
         }
 
-        return currVelocity + projSpeed * (Vector3)dashDir;
+        return currVelocity + dashSpeed * (Vector3)dashDir;
     }
 }
