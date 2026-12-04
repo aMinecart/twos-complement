@@ -1,0 +1,13 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: BountyMeleeHuge
+  m_Controller: {fileID: 9100000, guid: 6d771765614c55741b96f19e406ce0f5, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 8567705021236519405, guid: d350a133f021c9648b24ff40b2fdbe7c, type: 3}
+    m_OverrideClip: {fileID: 3270658364725854031, guid: d350a133f021c9648b24ff40b2fdbe7c, type: 3}
