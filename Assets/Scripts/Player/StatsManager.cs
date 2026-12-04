@@ -20,6 +20,7 @@ public class StatsManager : MonoBehaviour
     public float max_dash_speed { get; set; } = PlayerPhysics.BASE_MAX_DASH_SPEED;
     public float dash_distance { get; set; } = PlayerPhysics.BASE_DASH_DISTANCE;
     public float min_slide_speed { get; set; } = PlayerPhysics.BASE_MIN_SLIDE_SPEED;
+    public float slide_friction_multiplier { get; set; } = PlayerPhysics.BASE_SLIDE_FRICTION_MULTIPLIER;
 
     // player control constants
     public float look_sensitivity { get; set; } = 0.1f;

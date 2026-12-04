@@ -19,7 +19,7 @@ public class MovementController : MonoBehaviour
     // player status variables
     public bool grounded { get; private set; } = false;
     public bool inCrouch { get; private set; } = false;
-    public bool inSlide => (grounded && inCrouch && rb.linearVelocity.magnitude >= playerStats.min_slide_speed);
+    public bool inSlide { get; private set; } = false;
 
     public float timeToDashEnd { get; private set; } = 0.0f;
     public bool inDash => (timeToDashEnd > 0);
@@ -120,7 +120,7 @@ public class MovementController : MonoBehaviour
         }
 
         // update player rotation
-        rb.rotation = Quaternion.Euler(0.0f, lookInputDir.x, 0.0f);
+        rb.MoveRotation(Quaternion.Euler(0.0f, lookInputDir.x, 0.0f));
         itemOrigin.transform.rotation = Quaternion.Euler(-lookInputDir.y, lookInputDir.x, 0.0f);
 
         // check if player is grounded by protuding a sphere below the player's collider
@@ -135,28 +135,53 @@ public class MovementController : MonoBehaviour
             return;
         }
 
+        // update player hitbox if player meest crouch requirements
+        if (holdCrouch && !inCrouch)
+        {
+            Crouch(onGround: grounded);
+            inCrouch = true;
+        }
+        else if (!holdCrouch && inCrouch)
+        {
+            Uncrouch();
+            inCrouch = false;
+        }
+
         // retrieve player movement constants from player stats
         float accelRate = playerStats.accel_rate;
         float maxMoveSpeed = playerStats.max_move_speed;
         float jumpHeight = playerStats.jump_height;
+        float frictionRate = playerStats.friction_rate;
 
         // apply friction and reset air jumps if player is grounded
         if (grounded)
         {
-            rb.linearVelocity = PlayerPhysics.ApplyFriction(
-                currVelocity: rb.linearVelocity,
-                frictionRate: playerStats.friction_rate,
-                minStopSpeed: playerStats.min_stop_speed
-            );
-
-            // check if player is crouching
-            if (inCrouch)
+            // start slide if palyer satisfies slide conditions
+            if (!inSlide && inCrouch && rb.linearVelocity.magnitude > playerStats.max_move_speed)
             {
-                // limit player max move speed
+                inSlide = true;
+            }
+
+            // reduce friction if player is sliding
+            if (inSlide)
+            {
+                frictionRate *= playerStats.slide_friction_multiplier;
+            }
+
+            // reduce max speed if player is crouching
+            if (inCrouch) 
+            {
                 maxMoveSpeed *= playerStats.crouch_speed_penalty;
             }
 
-            currAirJumps = 0;
+            // calculate friction
+            rb.linearVelocity = PlayerPhysics.ApplyFriction(
+                currVelocity: rb.linearVelocity,
+                frictionRate: frictionRate,
+                minStopSpeed: playerStats.min_stop_speed
+            );
+
+            currAirJumps = 0; // reset air jumps
         }
         else // modify player constants for airborne movement
         {
@@ -168,24 +193,33 @@ public class MovementController : MonoBehaviour
         // rotate inputted move direction to match rigidbody's current rotation
         VectorNorm3 wishDir = new VectorNorm3(rb.rotation * moveInputDir.ToXZVector3());
 
-        // apply accleration based on player's desired move direction
-        rb.linearVelocity = PlayerPhysics.Accelerate(
-            currVelocity: rb.linearVelocity,
-            accelDir: wishDir,
-            accelRate: accelRate,
-            maxSpeed: maxMoveSpeed
-        );
-
-        // update player hitbox if player meest crouch requirements
-        if (holdCrouch && !inCrouch)
+        // handle sliding state
+        if (inSlide)
         {
-            Crouch(onGround: grounded);
-            inCrouch = true;
+            // end slide if conditions no longer met
+            if (!(grounded && inCrouch) || rb.linearVelocity.magnitude <= maxMoveSpeed)
+            {
+                inSlide = false;
+            }
+            else
+            {
+                // shift player speed towards player's desired direction
+                rb.linearVelocity = PlayerPhysics.Redirect(
+                    currVelocity: rb.linearVelocity,
+                    accelDir: wishDir,
+                    angularAccelRate: 0.6f // in radians
+                );
+            }
         }
-        else if (!holdCrouch && inCrouch)
+        else
         {
-            Uncrouch(onGround: grounded);
-            inCrouch = false;
+            // apply accleration based on player's desired move direction
+            rb.linearVelocity = PlayerPhysics.Accelerate(
+                currVelocity: rb.linearVelocity,
+                accelDir: wishDir,
+                accelRate: accelRate,
+                maxSpeed: maxMoveSpeed
+            );
         }
 
         // apply jump force if player meets jump requirements
@@ -206,8 +240,17 @@ public class MovementController : MonoBehaviour
         }
 
         // apply dash force if player meets dash requirements
-        if (attemptDash && !inDash)
+        if (attemptDash && !inDash && wishDir != Vector3.zero)
         {
+            // end crouch if player was crouching
+            if (inCrouch)
+            {
+                Uncrouch();
+
+                inCrouch = false;
+                inSlide = false; // reset slide status in case the player was also sliding
+            }
+
             // apply dash force dynamically based on if player is touching the ground
             rb.linearVelocity = PlayerPhysics.ApplyDashForce(
                 currVelocity: rb.linearVelocity,
@@ -237,7 +280,7 @@ public class MovementController : MonoBehaviour
         // display current movement information
         // print($"input vector: {moveInputDir}");
         // print($"grounded: {grounded}, velocity: {rb.linearVelocity}");
-        // print($"in crouch: {inCrouch}, in dash: {inDash}");
+        // print($"in crouch: {inCrouch}, in dash: {inDash}, in slide: {inSlide}");
     }
 
     private IEnumerator HandleDashTimer(float startTime, float duration)
@@ -260,26 +303,23 @@ public class MovementController : MonoBehaviour
         capsuleCollider.height /= 2;
 
         float yOffset = (onGround ? -1 : 1) * capsuleCollider.height / 2;
-        shiftComponents(new Vector3(0, yOffset, 0));
+        ShiftComponents(new Vector3(0, yOffset, 0));
     }
 
-    private void Uncrouch(bool onGround)
+    private void Uncrouch()
     {
-        float yOffset = (onGround ? 1 : -1) * capsuleCollider.height / 2;
-        playerCamera.offset.y += yOffset;
-
+        itemOrigin.transform.localPosition = CameraController.cameraBaseOffset;
+        playerCamera.offset = CameraController.cameraBaseOffset;
         capsuleCollider.center = Vector3.zero;
 
         capsuleCollider.height *= 2;
     }
 
-    private void shiftComponents(Vector3 offset)
+    private void ShiftComponents(Vector3 offset)
     {
-        capsuleCollider.center = new Vector3(capsuleCollider.center.x + offset.x,
-                                             capsuleCollider.center.y + offset.y,
-                                             capsuleCollider.center.z + offset.z);
-
+        capsuleCollider.center += offset;
         playerCamera.offset += offset;
+        itemOrigin.transform.localPosition += offset;
     }
 
     /*

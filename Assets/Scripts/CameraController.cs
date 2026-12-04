@@ -2,8 +2,9 @@ using UnityEngine;
 
 public class CameraController : MonoBehaviour
 {
-    private const float cameraCorrectionRatio = 0.1f;
-    private const float cameraMinMoveDist = 0.05f;
+    public const float cameraCorrectionRatio = 0.05f;
+    public const float cameraMinMoveDist = 0.01f;
+    public static readonly Vector3 cameraBaseOffset = new Vector3(0, 0.4f, 0);
 
     private MovementController playerRef;
     [HideInInspector] public Vector3 offset;
