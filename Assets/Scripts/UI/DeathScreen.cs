@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections; 
 using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem; 
 
 public class DeathScreen : MonoBehaviour
 {
@@ -26,7 +27,7 @@ public class DeathScreen : MonoBehaviour
     //can implement music later etc
     private bool shown; 
     private bool subscribed; 
-    void Awake()
+        void Awake()
     {
         SetGroup(background, 0f, false); 
         SetGroup(titleGroup, 0f, false); 
@@ -148,5 +149,25 @@ public class DeathScreen : MonoBehaviour
             GameManager.instance.SetGameState(GameManager.GameState.Playing);
         }
         SceneManager.LoadScene(mainMenuScene);
+    }
+
+    void Update()
+    {
+        if(!shown || Keyboard.current == null)
+        {
+            return; 
+        }
+        if(!buttonsGroup.interactable)
+        {
+            return;
+        }
+
+        if (Keyboard.current.rKey.wasPressedThisFrame)
+        {
+            Retry();
+        } else if (Keyboard.current.mKey.wasPressedThisFrame)
+        {
+            QuitToMenu();
+        }
     }
 }
