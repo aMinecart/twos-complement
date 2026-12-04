@@ -11,12 +11,16 @@ public class StatsManager : MonoBehaviour
     public float max_move_speed { get; set; } = PlayerPhysics.BASE_MAX_SPEED;
     public float min_stop_speed { get; set; } = PlayerPhysics.BASE_MIN_STOP_SPEED;
     public float air_reduction_factor { get; set; } = PlayerPhysics.BASE_AIR_REDUCTION_FACTOR;
+    public float crouch_speed_penalty { get; set; } = PlayerPhysics.BASE_CROUCH_SPEED_PENALTY;
     public float gravity_multiplier { get; set; } = PlayerPhysics.BASE_GRAVITY_MULTIPLIER;
     public float jump_height { get; set; } = PlayerPhysics.BASE_JUMP_HEIGHT;
+    public float air_jump_strength_bonus { get; set; } = PlayerPhysics.BASE_AIR_JUMP_STRENGTH_BONUS;
     public float float_strength { get; set; } = PlayerPhysics.BASE_FLOAT_STRENGTH;
     public float dash_speed { get; set; } = PlayerPhysics.BASE_DASH_SPEED;
     public float max_dash_speed { get; set; } = PlayerPhysics.BASE_MAX_DASH_SPEED;
     public float dash_distance { get; set; } = PlayerPhysics.BASE_DASH_DISTANCE;
+    public float min_slide_speed { get; set; } = PlayerPhysics.BASE_MIN_SLIDE_SPEED;
+    public float slide_friction_multiplier { get; set; } = PlayerPhysics.BASE_SLIDE_FRICTION_MULTIPLIER;
 
     // player control constants
     public float look_sensitivity { get; set; } = 0.1f;

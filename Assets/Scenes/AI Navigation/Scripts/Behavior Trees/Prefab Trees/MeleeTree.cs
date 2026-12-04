@@ -6,6 +6,8 @@ using System.Collections.Generic;
 public class MeleeTree : TreeSetup
 {
     private GameObject player;
+    private EnemyAnimationController animationController;
+
     public UnityEngine.Transform[] spawn;
     public float visionRange;
     public float attackRange;
@@ -15,18 +17,25 @@ public class MeleeTree : TreeSetup
     protected override Node SetupTree()
     {
         player = PlayerReference.Instance.gameObject;
+
+        animationController =
+            GetComponent<EnemyAnimationController>();
+
         Node root = new Selector(new List<Node>
         {
-
             new Sequence(new List<Node>
             {
-                new CheckInMeleeRange(player, gameObject, attackRange),
+                new CheckInMeleeRange(
+                    player, gameObject, attackRange),
+
                 new TaskAttack(gameObject, player),
             }),
 
             new Sequence(new List<Node>
             {
-                new CheckCanSee(player, gameObject, visionRange, visionAngle),
+                new CheckCanSee(
+                    player, gameObject, visionRange, visionAngle),
+
                 new TaskWalkTowards(gameObject, player),
             }),
 
@@ -34,5 +43,21 @@ public class MeleeTree : TreeSetup
         });
 
         return root;
+    }
+
+    private void LateUpdate()
+    {
+        // Only update combat animations on animated enemies
+        if (animationController == null || player == null)
+            return;
+
+        float distance = Vector3.Distance(
+            player.transform.position,
+            transform.position
+        );
+
+        bool inCombat = distance < attackRange;
+
+        animationController.SetCombatState(inCombat);
     }
 }
