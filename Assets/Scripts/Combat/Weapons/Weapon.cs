@@ -1,4 +1,5 @@
 using System;
+using Unity.VectorGraphics;
 using UnityEngine;
 
 public abstract class Weapon : MonoBehaviour
@@ -20,6 +21,8 @@ public abstract class Weapon : MonoBehaviour
     public Animation WeaponAnimation => weaponAnimation;
     [SerializeField] protected AudioSource weaponSound; //Weapon animation
     public AudioSource WeaponSound => weaponSound;
+    [SerializeField] protected GameObject sceneCam; //Camera
+    public GameObject SceneCam => sceneCam;
 
 
     //CROSSHAIR UI 
@@ -38,7 +41,7 @@ public abstract class Weapon : MonoBehaviour
     public void Initialize(HealthTracker owner, Transform origin)
     {
         ownerHealth = owner;
-        firingOriginTransform = origin;
+        if(firingOriginTransform == null) firingOriginTransform = origin;
     }
 
     public void ModifyFireRate(float multiplier)
@@ -65,6 +68,10 @@ public abstract class Weapon : MonoBehaviour
     // Shared cooldown check
     protected bool CanAttack()
     {
+        if (GameManager.instance != null && GameManager.instance.CurrentState != GameManager.GameState.Playing)
+        {
+            return false;
+        }
         return CanUseWeapon() && Time.time >= nextAttackTime;
     }
 
@@ -95,4 +102,22 @@ public abstract class Weapon : MonoBehaviour
     //{
     //    EnemyHit?.Invoke();
     //}
+
+    public void ApplyStats(float newDamage, float newFireInterval, float newRange)
+    {
+        damage = newDamage; 
+        fireRate = newFireInterval;
+        range = newRange; 
+    }
+
+
+    //For moving the weapons with the camera
+    void LateUpdate()
+    {
+        if(sceneCam != null)
+        {
+            transform.rotation = sceneCam.transform.rotation;
+            transform.position = sceneCam.transform.position;
+        }
+    }
 }

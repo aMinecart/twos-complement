@@ -1,11 +1,17 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 [RequireComponent(typeof(HealthTracker))]
 public class EnemyDeath : MonoBehaviour
 {
+    [Header("For Bosses")]
+    public GameObject BossArenaWalls;
+    public GameObject BossArenaColliders;
+    public GameObject teleporter;
     private HealthTracker health;
     private EnemyAnimationController animationController;
 
+    [Header("Other")]
     [SerializeField] private BuffPickup basePickupPrefab;
     [SerializeField] private float deathAnimationDuration = 5.6f;
 
@@ -36,6 +42,15 @@ public class EnemyDeath : MonoBehaviour
             basePickupPrefab,
             transform.position
         );
+        if(gameObject.tag == "Boss")
+        {
+            if(BossArenaWalls != null) BossArenaWalls.SetActive(false);
+            if(BossArenaColliders != null) BossArenaColliders.SetActive(false);
+            if(teleporter != null) teleporter.GetComponent<TeleporterCode>().enabled = true;
+            //TODO: Spawn Weapon Here
+            Destroy(gameObject);
+            return;
+        }
 
         // Increase global heat value
         if (HeatController.Instance != null)

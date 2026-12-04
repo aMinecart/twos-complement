@@ -99,7 +99,6 @@ public static class WeaponComponents
             origin.position,
             origin.rotation
         );
-
         // Initialize projectile damage, owner, and movement
         if (projectile.TryGetComponent<Projectile>(out Projectile projectileScript))
         {
