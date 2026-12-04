@@ -13,15 +13,16 @@ public static class PlayerPhysics
     public const float BASE_CROUCH_SPEED_PENALTY = 0.5f;
     public const float BASE_JUMP_HEIGHT = 0.1677050983f * 2.5f;
     public const float BASE_AIR_JUMP_STRENGTH_BONUS = 1.75f;
-    public const float BASE_FLOAT_STRENGTH = 0.1f;
+    public const float BASE_FLOAT_STRENGTH = 0.25f;
     public const float BASE_DASH_SPEED = 8.3f;
     public const float BASE_DASH_DISTANCE = 5.644f;
     public const float BASE_MAX_DASH_SPEED = 8.9f;
     public const float BASE_MIN_SLIDE_SPEED = 3.0f;
-    public const float BASE_SLIDE_FRICTION_MULTIPLIER = 0.15f;
+    public const float BASE_SLIDE_FRICTION_MULTIPLIER = 0.1f;
+    public const float BASE_MAX_SLIDE_TURN_RADIANS = 0.6f;
 
 
-    // basic physics functions
+    // base physics functions
     public static Vector3 ApplyGravity(Vector3 currVelocity, float gravityAccel, float gravityMultiplier = 1.0f)
     {
         currVelocity.y -= gravityAccel * gravityMultiplier * Time.fixedDeltaTime;
@@ -37,7 +38,7 @@ public static class PlayerPhysics
             float control = Mathf.Max(currSpeed, minStopSpeed);
             float speedReduction = control * frictionRate * Time.fixedDeltaTime;
 
-            currVelocity *= Mathf.Max(currSpeed - speedReduction, 0) / currSpeed;
+            currVelocity *= (Mathf.Max(currSpeed - speedReduction, 0) / currSpeed);
         }
 
         return currVelocity;
