@@ -6,9 +6,6 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(CapsuleCollider))]
 public class MovementController : MonoBehaviour
 {
-    // player movement constants
-    public int maxAirJumps { get; private set; } = 1;
-
     // player input management variables
     public Vector2 moveInputDir { get; private set; } = Vector2.zero;
     public Vector2 lookInputDir { get; private set; } = Vector2.zero;
@@ -25,6 +22,9 @@ public class MovementController : MonoBehaviour
     public bool inDash => (timeToDashEnd > 0);
     
     public int currAirJumps { get; private set; } = 0;
+    public int currAirDashes { get; private set; } = 0;
+    public int currEnergy { get; private set; } = 3;
+    public float timeToNextEnergy { get; private set; } = 0.0f;
 
     // inputs to collision detection system
     [SerializeField] private LayerMask groundMask;
@@ -153,7 +153,7 @@ public class MovementController : MonoBehaviour
         float jumpHeight = playerStats.jump_height;
         float frictionRate = playerStats.friction_rate;
 
-        // apply friction and reset air jumps if player is grounded
+        // reset air jumps/dashes and modify player constants if in grounded crouch
         if (grounded)
         {
             // start slide if palyer satisfies slide conditions
@@ -174,23 +174,28 @@ public class MovementController : MonoBehaviour
                 maxMoveSpeed *= playerStats.crouch_speed_penalty;
             }
 
-            // calculate friction
-            rb.linearVelocity = PlayerPhysics.ApplyFriction(
-                currVelocity: rb.linearVelocity,
-                frictionRate: frictionRate,
-                minStopSpeed: playerStats.min_stop_speed
-            );
-
             currAirJumps = 0; // reset air jumps
+            currAirDashes = 0; // reset air dashes
         }
         else // modify player constants for airborne movement
         {
-            accelRate /= playerStats.air_reduction_factor;
+            accelRate /= playerStats.air_reduction_factor; // air acceleration increases if max move speed decreases
             maxMoveSpeed *= playerStats.air_reduction_factor;
             jumpHeight *= playerStats.air_jump_strength_bonus;
+            frictionRate *= playerStats.air_reduction_factor * 0.1f;
         }
 
-        // rotate inputted move direction to match rigidbody's current rotation
+        // apply dynamic friction based on player state
+        rb.linearVelocity = PlayerPhysics.ApplyFriction(
+            currVelocity: rb.linearVelocity,
+            frictionRate: frictionRate,
+            minStopSpeed: playerStats.min_stop_speed
+        );
+
+        // speed calculation for testing
+        // float oldSpeed = rb.linearVelocity.ToXZVector2().magnitude;
+
+        // rotate user-inputted move direction to match rigidbody's current rotation
         VectorNorm3 wishDir = new VectorNorm3(rb.rotation * moveInputDir.ToXZVector3());
 
         // handle sliding state
@@ -207,7 +212,7 @@ public class MovementController : MonoBehaviour
                 rb.linearVelocity = PlayerPhysics.Redirect(
                     currVelocity: rb.linearVelocity,
                     accelDir: wishDir,
-                    angularAccelRate: 0.6f // in radians
+                    angularAccelRate: playerStats.max_slide_turn_radians
                 );
             }
         }
@@ -223,24 +228,34 @@ public class MovementController : MonoBehaviour
         }
 
         // apply jump force if player meets jump requirements
-        if (attemptJump && (grounded || currAirJumps < maxAirJumps))
+        if (attemptJump && (grounded || currAirJumps < playerStats.maxAirJumps && currEnergy > 0))
         {
-            if (!grounded)
-            {
-                // record air jump being performed
-                currAirJumps++;
-            }
-
+            // apply jump force to player
             rb.linearVelocity = PlayerPhysics.ApplyVerticalForce(
                 currVelocity: rb.linearVelocity,
                 forceStrength: jumpHeight,
                 gravityAccel: playerStats.gravity_accel,
                 gravityMultiplier: playerStats.gravity_multiplier
             );
+
+            if (!grounded)
+            {
+                // record air jump being performed
+                currAirJumps++;
+
+                // record energy cost and begin regenerating energy if not already generating
+                currEnergy--;
+                if (timeToNextEnergy == 0.0f)
+                {
+                    StartCoroutine(HandleEnergyRegen(Time.fixedTime, playerStats.energyRegenTime));
+                }
+            }
         }
 
         // apply dash force if player meets dash requirements
-        if (attemptDash && !inDash && wishDir != Vector3.zero)
+        if (attemptDash && !inDash && wishDir != Vector3.zero &&
+            currEnergy > 0 &&
+            (grounded || currAirDashes < playerStats.maxAirDashes))
         {
             // end crouch if player was crouching
             if (inCrouch)
@@ -265,22 +280,50 @@ public class MovementController : MonoBehaviour
                 // lock player in ground dash until timer expires
                 StartCoroutine(HandleDashTimer(Time.fixedTime, playerStats.dash_distance / playerStats.dash_speed));
             }
+            else
+            {
+                // record air dash being performed
+                currAirDashes++;
+
+                // reset player's vertical speed 
+                // NOTE: should technically be replaced with zeroing player vertical speed and
+                //       a brief freeze to gravity instead
+                rb.linearVelocity = PlayerPhysics.ApplyVerticalForce(
+                    currVelocity: rb.linearVelocity,
+                    forceStrength: playerStats.float_strength,
+                    gravityAccel: playerStats.gravity_accel,
+                    gravityMultiplier: playerStats.gravity_multiplier
+                );
+            }
+
+            // record energy cost and begin regenerating energy if not already generating
+            currEnergy--;
+            if (timeToNextEnergy == 0.0f)
+            {
+                StartCoroutine(HandleEnergyRegen(Time.fixedTime, playerStats.energyRegenTime));
+            }
         }
 
-        // apply gravity to the player unconditionally
-        rb.linearVelocity = PlayerPhysics.ApplyGravity(
-            currVelocity: rb.linearVelocity,
-            gravityAccel: playerStats.gravity_accel,
-            gravityMultiplier: playerStats.gravity_multiplier
-        );
+        // apply gravity to the player when off the ground
+        if (!grounded)
+        {
+            rb.linearVelocity = PlayerPhysics.ApplyGravity(
+                currVelocity: rb.linearVelocity,
+                gravityAccel: playerStats.gravity_accel,
+                gravityMultiplier: playerStats.gravity_multiplier
+            );
+        }
 
         attemptJump = false; // prevent player from jumping until they release and press the button again
         attemptDash = false; // prevent player from dashing until they release and press the button again
 
         // display current movement information
         // print($"input vector: {moveInputDir}");
-        // print($"grounded: {grounded}, velocity: {rb.linearVelocity}");
-        // print($"in crouch: {inCrouch}, in dash: {inDash}, in slide: {inSlide}");
+        // print($"speed: {rb.linearVelocity.magnitude}, velocity: {rb.linearVelocity}");
+        // print($"acceleration this frame: {rb.linearVelocity.ToXZVector2().magnitude - oldSpeed}");
+        // print($"grounded: {grounded}, in crouch: {inCrouch}, in dash: {inDash}, in slide: {inSlide}");
+        // print($"sliding worth it: {rb.linearVelocity.magnitude > PlayerPhysics.BASE_MAX_SPEED}");
+        print($"current energy: {currEnergy}");
     }
 
     private IEnumerator HandleDashTimer(float startTime, float duration)
@@ -290,12 +333,34 @@ public class MovementController : MonoBehaviour
 
         while (Time.fixedTime + tolerance < endTime)
         {
-            timeToDashEnd = endTime - startTime;
-            // print($"Time to next dash: {endTime - Time.fixedTime}");
+            timeToDashEnd = endTime - Time.fixedTime;
+            // print($"Time to next dash: {timeToDashEnd}");
             yield return new WaitForFixedUpdate();
         }
 
         timeToDashEnd = 0.0f;
+    }
+
+    private IEnumerator HandleEnergyRegen(float startTime, float duration)
+    {
+        float endTime = startTime + duration;
+        float tolerance = 100 * Mathf.Epsilon;
+
+        while (Time.fixedTime + tolerance < endTime)
+        {
+            timeToNextEnergy = endTime - Time.fixedTime;
+            // print($"Time to next energy: {timeToNextEnergy}");
+            yield return new WaitForFixedUpdate();
+        }
+
+        timeToNextEnergy = 0.0f;
+
+        // regenerate 1 energy and continue regeneration if needed
+        currEnergy++;
+        if (currEnergy < playerStats.maxEnergy)
+        {
+            StartCoroutine(HandleEnergyRegen(Time.fixedTime, duration));
+        }
     }
 
     private void Crouch(bool onGround)

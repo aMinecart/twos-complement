@@ -6,6 +6,11 @@ public static class VectorHelpers
     {
         return new Vector3(v.x, y, v.y);
     }
+
+    public static Vector2 ToXZVector2(this Vector3 v)
+    {
+        return new Vector2(v.x, v.z);
+    }
 }
 
 public struct VectorNorm3

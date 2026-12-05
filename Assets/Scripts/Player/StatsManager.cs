@@ -4,7 +4,7 @@ public class StatsManager : MonoBehaviour
 {
     private PlayerManager playerManager;
 
-    // player physics constants
+    // player physics values
     public float gravity_accel { get; set; } = PlayerPhysics.BASE_GRAVITY_ACCEL;
     public float friction_rate { get; set; } = PlayerPhysics.BASE_FRICTION_RATE;
     public float accel_rate { get; set; } = PlayerPhysics.BASE_ACCEL_RATE;
@@ -21,10 +21,17 @@ public class StatsManager : MonoBehaviour
     public float dash_distance { get; set; } = PlayerPhysics.BASE_DASH_DISTANCE;
     public float min_slide_speed { get; set; } = PlayerPhysics.BASE_MIN_SLIDE_SPEED;
     public float slide_friction_multiplier { get; set; } = PlayerPhysics.BASE_SLIDE_FRICTION_MULTIPLIER;
+    public float max_slide_turn_radians { get; set; } = PlayerPhysics.BASE_MAX_SLIDE_TURN_RADIANS;
 
-    // player control constants
+    // player control values
     public float look_sensitivity { get; set; } = 0.1f;
     public float vert_look_range_degrees { get; set; } = 115.0f;
+
+    // player movement restriction values
+    public int maxAirJumps { get; private set; } = 1;
+    public int maxAirDashes { get; private set; } = 1;
+    public int maxEnergy { get; set; } = 3;
+    public float energyRegenTime { get; set; } = 4.0f;
 
     // multiplicative player bonus stats
     public float fire_rate_multiplier { get; set; } = 1.0f;
@@ -63,7 +70,7 @@ public class StatsManager : MonoBehaviour
                         continue;
                     }
 
-                    // decrease weapon's fire rate by a percentage of 100 * buffValue
+                    // decrease weapon's fire rate by a percentage of (100 * buffValue)
                     weapon.ModifyFireRate(fire_rate_multiplier / oldFireRateMultiplier);
                 }
                 
@@ -89,7 +96,7 @@ public class StatsManager : MonoBehaviour
                         continue;
                     }
 
-                    // increase weapon's damage by a percentage of 100 * buffValue
+                    // increase weapon's damage by a percentage of (100 * buffValue)
                     weapon.ModifyDamage(weapon_damage_multiplier / oldDamageMultiplier);
                 }
 
