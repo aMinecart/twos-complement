@@ -189,9 +189,9 @@ MonoBehaviour:
   spawn:
   - {fileID: 1476751439227314640}
   visionRange: 50
-  attackRange: 2
+  attackRange: 3
   visionAngle: 90
-  speed: 2.5
+  speed: 6
 --- !u!114 &4395792771922615989
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -414,9 +414,9 @@ MonoBehaviour:
   spawn:
   - {fileID: 1476751439227314640}
   visionRange: 50
-  attackRange: 2
+  attackRange: 3
   visionAngle: 90
-  speed: 2.5
+  speed: 6
 --- !u!114 &3436056948605420717
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -639,9 +639,9 @@ MonoBehaviour:
   spawn:
   - {fileID: 1476751439227314640}
   visionRange: 50
-  attackRange: 2
+  attackRange: 3
   visionAngle: 90
-  speed: 2.5
+  speed: 6
 --- !u!114 &5099698389435543368
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -926,9 +926,9 @@ MonoBehaviour:
   spawn:
   - {fileID: 1476751439227314640}
   visionRange: 50
-  attackRange: 2
+  attackRange: 3
   visionAngle: 90
-  speed: 2.5
+  speed: 6
 --- !u!114 &466326521912964009
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1220,9 +1220,9 @@ MonoBehaviour:
   spawn:
   - {fileID: 1476751439227314640}
   visionRange: 50
-  attackRange: 2
+  attackRange: 3
   visionAngle: 90
-  speed: 2.5
+  speed: 6
 --- !u!114 &7675599456328015374
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1544,9 +1544,9 @@ MonoBehaviour:
   spawn:
   - {fileID: 1476751439227314640}
   visionRange: 50
-  attackRange: 2
+  attackRange: 3
   visionAngle: 90
-  speed: 2.5
+  speed: 6
 --- !u!114 &6015669885405875641
 MonoBehaviour:
   m_ObjectHideFlags: 0
