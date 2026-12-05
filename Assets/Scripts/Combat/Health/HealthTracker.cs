@@ -36,7 +36,7 @@ public class HealthTracker : MonoBehaviour
         if (isDead || damage <= 0f) return;
         currentHealth = MathF.Max(currentHealth - damage * (1 - damageResist), 0f);
 
-        Debug.Log("Took " + damage + " damage. Health: " + currentHealth);
+        //Debug.Log("Took " + damage + " damage. Health: " + currentHealth);
 
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
 

@@ -36,7 +36,7 @@ public class MeleeTree : TreeSetup
                 new CheckCanSee(
                     player, gameObject, visionRange, visionAngle),
 
-                new TaskWalkTowards(gameObject, player),
+                new TaskWalkTowards(gameObject, player, speed),
             }),
 
             new TaskReturnToSpawn(spawn, gameObject),

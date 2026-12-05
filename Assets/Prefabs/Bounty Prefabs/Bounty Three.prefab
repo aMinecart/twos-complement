@@ -477,7 +477,7 @@ MonoBehaviour:
   visionRange: 50
   attackRange: 3
   visionAngle: 90
-  speed: 2.5
+  speed: 8
 --- !u!114 &5907652187936313947
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -904,7 +904,7 @@ MonoBehaviour:
   visionRange: 50
   attackRange: 3
   visionAngle: 90
-  speed: 2.5
+  speed: 8
 --- !u!114 &8196028122908645602
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1219,7 +1219,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlasmaGun
   weaponId: 
   damage: 20
-  fireRate: 1.5
+  fireRate: 0.75
   range: 50
   firingOriginTransform: {fileID: 3731882561586417069}
   ownerHealth: {fileID: 3922654954620023424}
@@ -1504,7 +1504,7 @@ MonoBehaviour:
   visionRange: 50
   attackRange: 3
   visionAngle: 90
-  speed: 2.5
+  speed: 8
 --- !u!114 &3299385921434390363
 MonoBehaviour:
   m_ObjectHideFlags: 0

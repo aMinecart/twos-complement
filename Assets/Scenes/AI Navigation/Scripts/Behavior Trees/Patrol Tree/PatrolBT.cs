@@ -6,7 +6,8 @@ using System.Collections.Generic;
 public class PatrolBT : TreeSetup
 {
     private GameObject player;
-    //public UnityEngine.Transform[] waypoints;
+    private float runDistance = 10f;
+
     public float visionRange;
     public float attackRange;
     public float visionAngle = 45f;
@@ -18,6 +19,11 @@ public class PatrolBT : TreeSetup
         player = PlayerReference.Instance.gameObject;
         Node root = new Selector(new List<Node>
         {
+            new Sequence(new List<Node>
+            {
+                new CheckRangedTooClose(player, gameObject, runDistance),
+                new TaskRunAway(player, gameObject, runDistance),
+            }),
 
             new Sequence(new List<Node>
             {
@@ -28,7 +34,7 @@ public class PatrolBT : TreeSetup
             new Sequence(new List<Node>
             {
                 new CheckCanSee(player, gameObject, visionRange, visionAngle),
-                new TaskWalkTowards(gameObject, player),
+                new TaskWalkTowards(gameObject, player, speed),
             }),
 
             new PatrolTask(gameObject),
