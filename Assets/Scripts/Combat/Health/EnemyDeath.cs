@@ -37,11 +37,15 @@ public class EnemyDeath : MonoBehaviour
     private void HandleDeath()
     {
         // Spawn random buff at enemy location
-        BuffPickup.CreateRandBuffPickup(
-            GameManager.rng,
-            basePickupPrefab,
-            transform.position
-        );
+        if(basePickupPrefab != null)
+        {
+            BuffPickup.CreateRandBuffPickup(
+                GameManager.rng,
+                basePickupPrefab,
+                transform.position
+            );
+        }
+
         if(gameObject.tag == "Boss")
         {
             if(BossArenaWalls != null) BossArenaWalls.SetActive(false);

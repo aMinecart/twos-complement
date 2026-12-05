@@ -11,9 +11,18 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/PlayerTesting.unity
     guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/UITesting.unity
     guid: 964a56140c735b44b978359573247fc9
+  - enabled: 0
+    path: Assets/Scenes/JungleBossTest/JungleBossTest.unity
+    guid: bb33e9ff3b9cfb546b710225cdf1c60c
+  - enabled: 1
+    path: Assets/Scenes/Level 1.unity
+    guid: 979017d24ea42784dac7240413a8aa1f
+  - enabled: 1
+    path: Assets/Scenes/Level 2.unity
+    guid: ffb000da0e14f114f8fd8a7e040b1463
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
