@@ -14,8 +14,12 @@ public class TerrainGen : MonoBehaviour
     public int lvlSeed = 42;
     public int mazeSize = 5;
     public Transform player;
+    public GameObject lvlEnd;
 
     private Terrain terrain;
+    private float time_last = 0f;
+    private float[,] heights;
+    private int[,] mazeGen;
 
     void Start()
     {
@@ -35,9 +39,16 @@ public class TerrainGen : MonoBehaviour
         data.size = new Vector3(width, heightScale, width);
 
         // Generate heights
-        float[,] heights = new float[resolution, resolution];
+        //float[,] heights = new float[resolution, resolution];
+        heights = new float[resolution, resolution];
 
-        int[,] mazeGen = generateMaze(mazeSize, lvlSeed);
+        //int[,] mazeGen = generateMaze(mazeSize, lvlSeed);
+        mazeGen = generateMaze(mazeSize, lvlSeed);
+
+        int[,] visited = new int[2*mazeSize+1,2*mazeSize+1];
+        int[] foundEnd = findEnd(1, 1, mazeGen, visited);
+        Debug.Log(string.Format("dist: {0:D}; X: {1:D}; Z: {2:D}", foundEnd[0], foundEnd[1], foundEnd[2]));
+        float[] endPos = {450f*(foundEnd[1]+1f)/(2f*mazeSize+2f), 450f*(foundEnd[2]+1f)/(2f*mazeSize+2f)};
 
         for (int z = 0; z < resolution; z++)
         {
@@ -45,8 +56,18 @@ public class TerrainGen : MonoBehaviour
             {
                 float worldX = x * sampleScale;
                 float worldZ = z * sampleScale;
+                float endX = (450f*(foundEnd[1]+1f)/(2f*mazeSize+2f));
+                float endZ = (450f*(foundEnd[2]+1f)/(2f*mazeSize+2f));
 
                 float h = HeightFunction(worldX, worldZ, mazeGen);
+
+                float endD = Mathf.Sqrt(Mathf.Pow((worldX*450f/2049f)-endX,2f)+Mathf.Pow((worldZ*450f/2049f)-endZ,2f));
+                if(endD<25f) h = 0.4f;
+                else if (endD<37.5f) 
+                {
+                    float intrEnd = intr((endD-25f)/12.5f);
+                    h = intrEnd*h + 0.4f*(1f-intrEnd);
+                }
 
                 heights[z, x] = Mathf.Clamp01(h);
             }
@@ -62,11 +83,30 @@ public class TerrainGen : MonoBehaviour
         // Optional: generate colors/material
         GenerateTerrainTexture(data, heights, mazeGen);
 
+        //int[,] visited = new int[2*mazeSize+1,2*mazeSize+1];
+        //int[] foundEnd = findEnd(1, 1, mazeGen, visited);
+        //Debug.Log(string.Format("dist: {0:D}; X: {1:D}; Z: {2:D}", foundEnd[0], foundEnd[1], foundEnd[2]));
+        GameObject endStructure = Instantiate(lvlEnd, transform);
+        endStructure.transform.localPosition = new Vector3(450f*(foundEnd[1]+1f)/(2f*mazeSize+2f), heightScale*0.4f, 450f*(foundEnd[2]+1f)/(2f*mazeSize+2f));
+        float end_yaw = 0f;
+        if (mazeGen[foundEnd[1]+1,foundEnd[2]]==1) end_yaw = 180f;
+        else if (mazeGen[foundEnd[1]-1,foundEnd[2]]==1) end_yaw = 0f;
+        else if (mazeGen[foundEnd[1],foundEnd[2]+1]==1) end_yaw = 90f;
+        else end_yaw = 270f;
+        endStructure.transform.rotation = Quaternion.Euler(new Vector3(0f, end_yaw, 0f));
+
         TreeSpawner tree_spawner = transform.parent.GetComponentInChildren<TreeSpawner>();
 
         if (tree_spawner != null)
         {
-            tree_spawner.GenTrees(mazeGen, heights);
+            tree_spawner.GenTrees(mazeGen, heights, endPos);
+        }
+
+        RockSpawner rock_spawner = transform.parent.GetComponentInChildren<RockSpawner>();
+
+        if (rock_spawner != null)
+        {
+            rock_spawner.GenRocks(mazeGen, heights, endPos);
         }
 
         //Builds the Navmesh after the map is generated :D
@@ -85,6 +125,24 @@ public class TerrainGen : MonoBehaviour
         if (player_spawn != null)
         {
             player_spawn.SetSpawn(mazeGen, heights);
+        }
+    }
+
+    void Update()
+    {
+        HeatController heat_controller = player.GetComponent<HeatController>();
+        float heat = Mathf.Clamp01(heat_controller.currentHeat);
+
+        if(heat>0f)
+        {
+            if((Time.time-time_last)>=(30f/Mathf.Pow(heat,2f)))
+            {
+                PatrolSpawner patrol_spawner = transform.parent.GetComponentInChildren<PatrolSpawner>();
+                float[] plr_pos = {player.position.x, player.position.z};
+                patrol_spawner.SpawnPatrol(mazeGen, heights, 37.5f/heat, plr_pos);
+
+                time_last = Time.time;
+            }
         }
     }
 
@@ -131,6 +189,32 @@ public class TerrainGen : MonoBehaviour
     float Mod(float x, float m)
     {
         return ((x % m) + m) % m;
+    }
+
+    int[] findEnd(int x, int z, int[,] mazeGen, int[,] visited)
+    {
+        int[] maxD = {0,0,0};
+        int[] tempD = {0,0,0};
+        int[,] dirs = {{0,1},{0,-1},{1,0},{-1,0}};
+        visited[x,z] = 1;
+        int leaf = 1;
+        for(int n=0; n<4; n++)
+        {
+            if((mazeGen[x+dirs[n,0],z+dirs[n,1]]==1) && visited[x+dirs[n,0],z+dirs[n,1]]==0)
+            {
+                leaf = 0;
+                tempD = findEnd(x+dirs[n,0], z+dirs[n,1], mazeGen, visited);
+                if(tempD[0]>maxD[0])
+                {
+                    maxD[0] = tempD[0];
+                    maxD[1] = tempD[1];
+                    maxD[2] = tempD[2];
+                }
+            }
+        }
+        if(leaf==1) return new int[] {1,x,z};
+        maxD[0] += 1;
+        return maxD;
     }
 
     int[,] generateMaze(int size, int seed)
