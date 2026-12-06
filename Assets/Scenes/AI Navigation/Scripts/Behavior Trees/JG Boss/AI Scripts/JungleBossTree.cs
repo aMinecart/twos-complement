@@ -16,7 +16,7 @@ public class JungleBossTree : TreeSetup
     public GameObject laserWall;
     public GameObject mist;
 
-    public float speed = 2f;
+    public float speed = 2.5f;
 
     protected override Node SetupTree()
     {
@@ -32,7 +32,7 @@ public class JungleBossTree : TreeSetup
             {
                 new InRocketDistance(rocketMinRange, gameObject),
                 new FireRockets(rocketSpawns, rocket, rocketFireRate),
-                new TaskWalkTowards(gameObject, player),
+                new TaskWalkTowards(gameObject, player, speed),
             }),
 
             // //Laser attack timer gone? BOOM
@@ -50,7 +50,7 @@ public class JungleBossTree : TreeSetup
             }),
             
             //Walk towards player
-            new TaskWalkTowards(gameObject, player),
+            new TaskWalkTowards(gameObject, player, speed),
         });
         
         return root;

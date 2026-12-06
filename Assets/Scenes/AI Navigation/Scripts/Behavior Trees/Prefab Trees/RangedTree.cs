@@ -33,7 +33,7 @@ public class RangedTree : TreeSetup
             new Sequence(new List<Node>
             {
                 new CheckCanSee(player, gameObject, visionRange, visionAngle),
-                new TaskWalkTowards(gameObject, player),
+                new TaskWalkTowards(gameObject, player, speed),
             }),
 
             new TaskReturnToSpawn(spawn, gameObject),

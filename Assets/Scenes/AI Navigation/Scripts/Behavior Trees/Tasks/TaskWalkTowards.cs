@@ -9,11 +9,12 @@ public class TaskWalkTowards : Node
     private GameObject player;
     private NavMeshAgent agent;
 
-    public TaskWalkTowards(GameObject entity, GameObject player)
+    public TaskWalkTowards(GameObject entity, GameObject player, float speed)
     {
         this.entity = entity;
         this.player = player;
         agent = entity.GetComponent<NavMeshAgent>();
+        agent.speed = speed;
     }
 
     public override NodeState Evaluate()
