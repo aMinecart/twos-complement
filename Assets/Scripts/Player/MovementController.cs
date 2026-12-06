@@ -323,7 +323,7 @@ public class MovementController : MonoBehaviour
         // print($"acceleration this frame: {rb.linearVelocity.ToXZVector2().magnitude - oldSpeed}");
         // print($"grounded: {grounded}, in crouch: {inCrouch}, in dash: {inDash}, in slide: {inSlide}");
         // print($"sliding worth it: {rb.linearVelocity.magnitude > PlayerPhysics.BASE_MAX_SPEED}");
-        print($"current energy: {currEnergy}");
+        //print($"current energy: {currEnergy}");
     }
 
     private IEnumerator HandleDashTimer(float startTime, float duration)

@@ -20,8 +20,9 @@ public class HeatBarUI : MonoBehaviour
             Debug.LogWarning("HeatBarUI: HeatController not found!!!"); 
             return; 
         }
+
         heatController.OnHeatChanged += UpdateHeatUI; 
-        UpdateHeatUI(heatController. CurrentHeat, heatController.MaxHeat); 
+        UpdateHeatUI(heatController.CurrentHeat, heatController.MaxHeat); 
     }
 
     private void OnDestroy()
@@ -31,9 +32,11 @@ public class HeatBarUI : MonoBehaviour
             heatController.OnHeatChanged -= UpdateHeatUI; 
         }
     }
+
     // Update is called once per frame
     private void UpdateHeatUI(float currentHeat, float maxHeat)
     {
+        //Debug.Log(currentHeat);
         float percentage = maxHeat > 0f ? Mathf.Clamp01(currentHeat / maxHeat) : 0f; 
         if(heatBarFill != null)
         {
@@ -43,8 +46,9 @@ public class HeatBarUI : MonoBehaviour
 
         if(heatPercentageText != null)
         {
-            int displayedPercentage = Mathf.RoundToInt(percentage * 100f); 
-            heatPercentageText.text = displayedPercentage + "%"; 
+            int displayedPercentage = Mathf.RoundToInt(percentage * 100f);
+            Debug.Log(displayedPercentage.ToString() + "%");
+            heatPercentageText.text = displayedPercentage.ToString() + "%"; 
         }
     }
 }
