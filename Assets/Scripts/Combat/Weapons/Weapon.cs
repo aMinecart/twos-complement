@@ -27,7 +27,7 @@ public abstract class Weapon : MonoBehaviour
 
     //CROSSHAIR UI 
     public Transform FiringOrigin => firingOriginTransform; 
-    public float Range =>range; 
+    public float Range => range; 
     public virtual CrosshairStyle Style => CrosshairStyle.Cross; 
     public virtual float CrosshairSpreadAngle => 0f; 
     public virtual float CrosshairFireKick => 8f; 
@@ -41,7 +41,10 @@ public abstract class Weapon : MonoBehaviour
     public void Initialize(HealthTracker owner, Transform origin)
     {
         ownerHealth = owner;
-        if(firingOriginTransform == null) firingOriginTransform = origin;
+        if (firingOriginTransform == null)
+        {
+            firingOriginTransform = origin;
+        }
     }
 
     public void ModifyFireRate(float multiplier)

@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -30,10 +31,14 @@ public class StatsManager : MonoBehaviour
     public float vert_look_range_degrees { get; private set; } = 115.0f;
 
     // player movement restriction values
+    public int max_energy { get; private set; } = 2;
+    public float energy_regen_time { get; private set; } = 4.0f; // may increase to 4.5f
+    public float slide_tolerance { get; private set; } = 0.15f;
     public int max_air_jumps { get; private set; } = 1;
     public int max_air_dashes { get; private set; } = 1;
-    public int max_energy { get; private set; } = 2;
-    public float energy_regen_time { get; private set; } = 4.0f;
+    public bool dash_jump_enabled { get; private set; } = false;
+    public float dash_jump_window_start { get; private set; } = 0.5f;
+    public float dash_jump_window_duration { get; private set; } = 0.35f;
 
     // multiplicative player bonus stats
     public float fire_rate_multiplier { get; private set; } = 1.0f;
@@ -48,9 +53,40 @@ public class StatsManager : MonoBehaviour
     // percentage-based player bonus stats
     public float damage_resist_proportion { get; private set; } = 0.0f;
 
+    // item control values
+    public float reinforcement_buff_duration { get; private set; } = 1.05f;
+    public float reinforcement_speed_multiplier { get; private set; } = 1.4f;
+
     void Start()
     {
         playerManager = GetComponent<PlayerManager>();
+    }
+
+    private void TriggerReinforcement()
+    {
+        playerManager.movementController.RestoreEnergy(1);
+
+        StartCoroutine(ResetMaxSpeed(Time.time, reinforcement_buff_duration, max_move_speed));
+        max_move_speed *= reinforcement_speed_multiplier;
+    }
+
+    private IEnumerator ResetMaxSpeed(float startTime, float duration, float value)
+    {
+        float endTime = startTime + duration;
+        float tolerance = 100 * Mathf.Epsilon;
+
+        while (Time.time + tolerance < endTime)
+        {
+            // push back endTime if the game is paused
+            if (GameManager.instance.CurrentState != GameManager.GameState.Playing)
+            {
+                endTime += Time.deltaTime;
+            }
+
+            yield return null;
+        }
+
+        max_move_speed = value;
     }
 
     // applies the given buff type and value to the player
@@ -128,6 +164,13 @@ public class StatsManager : MonoBehaviour
 
     public void RegisterEquipment(EquipmentType equipment)
     {
+        if (equipment == EquipmentType.NONE)
+        {
+            // exit early
+            Debug.LogError($"Player received equipment of invalid type {equipment}");
+            return;
+        }
+
         // verify player does not already own equipment
         if (equipmentList.Contains(equipment))
         {
@@ -142,16 +185,33 @@ public class StatsManager : MonoBehaviour
         // apply equipment effects
         switch (equipment)
         {
-            case EquipmentType.ENERGY_SURGE:
+            case EquipmentType.ENERGY_SURGER:
                 max_energy += 2; // increase player's maximum energy by two
                 energy_regen_time *= 0.82f; // decrease player's time to regenerate energy by 18%
                 playerManager.movementController.RequestEnergyRegen(); // start regenerating missing energy if needed
-                print("Energy surge equipped");
+                break;
+
+            case EquipmentType.VOLATILE_AMMO:
+                GameManager.instance.SetExplodeOnKill(true); // set global flag requesting enemies to explode on death
+                break;
+
+            case EquipmentType.SIPHONER:
+                playerManager.healthTracker.EnableLifesteal(); // allow player to regenerate health from damage dealt
+                break;
+
+            case EquipmentType.REINFORCEMENT_CIRCUIT:
+                PlayerReference.Instance.EnemyDied += TriggerReinforcement; // give player stamina reset and speed boost enemy death
+                break;
+
+            case EquipmentType.AUGMENTED_JOINTS:
+                dash_jump_enabled = true; // enable dash jumping
                 break;
 
             default:
                 Debug.LogError($"Stats manager unable to handle equipment of type {equipment}");
                 break;
         }
+
+        print($"{equipment} equipped");
     }
 }

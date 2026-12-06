@@ -130,8 +130,51 @@ public class MovementController : MonoBehaviour
                                        layerMask: groundMask);
         
         // skip physics calculations if player cannot move
-        if (rb.isKinematic || inDash)
+        if (rb.isKinematic)
         {
+            return;
+        }
+        
+        // perform dash specific physics calculations if in ground dash
+        if (inDash)
+        {
+            // check if dash jump is possible and was requested
+            if (playerStats.dash_jump_enabled && attemptJump && currEnergy > 0)
+            {
+                // check if player timed dash jump correctly
+                float timeSinceDash = playerStats.dash_distance / playerStats.dash_speed - timeToDashEnd;
+                float dashJumpWindowEnd = playerStats.dash_jump_window_start + playerStats.dash_jump_window_duration;
+                if (timeSinceDash >= playerStats.dash_jump_window_start && timeSinceDash <= dashJumpWindowEnd)
+                {
+                    // apply jump force to player equivalent to air jump
+                    rb.linearVelocity = PlayerPhysics.ApplyVerticalForce(
+                        currVelocity: rb.linearVelocity,
+                        forceStrength: playerStats.jump_height * playerStats.air_jump_strength_bonus,
+                        gravityAccel: playerStats.gravity_accel,
+                        gravityMultiplier: playerStats.gravity_multiplier
+                    );
+
+                    // record energy cost and begin regenerating energy if not already generating
+                    currEnergy--;
+                    RequestEnergyRegen();
+
+                    // end dash prematurely
+                    timeToDashEnd = 0.0f;
+                    StopCoroutine(nameof(HandleDashTimer));
+                }
+            }
+
+            // apply gravity to the player if off the ground
+            if (!grounded) 
+            {
+                rb.linearVelocity = PlayerPhysics.ApplyGravity(
+                    currVelocity: rb.linearVelocity,
+                    gravityAccel: playerStats.gravity_accel,
+                    gravityMultiplier: playerStats.gravity_multiplier
+                );
+            }
+
+            // player not allowed to move in ground dash
             return;
         }
 
@@ -157,7 +200,7 @@ public class MovementController : MonoBehaviour
         if (grounded)
         {
             // start slide if palyer satisfies slide conditions
-            if (!inSlide && inCrouch && rb.linearVelocity.magnitude > playerStats.max_move_speed)
+            if (!inSlide && inCrouch && rb.linearVelocity.magnitude > playerStats.max_move_speed + playerStats.slide_tolerance)
             {
                 inSlide = true;
             }
@@ -245,13 +288,10 @@ public class MovementController : MonoBehaviour
 
                 // record energy cost and begin regenerating energy if not already generating
                 currEnergy--;
-                if (timeToNextEnergy == 0.0f)
-                {
-                    StartCoroutine(HandleEnergyRegen(Time.fixedTime, playerStats.energy_regen_time));
-                }
+                RequestEnergyRegen();
             }
         }
-
+        
         // apply dash force if player meets dash requirements
         if (attemptDash && !inDash && wishDir != Vector3.zero &&
             currEnergy > 0 &&
@@ -298,10 +338,7 @@ public class MovementController : MonoBehaviour
 
             // record energy cost and begin regenerating energy if not already generating
             currEnergy--;
-            if (timeToNextEnergy == 0.0f)
-            {
-                StartCoroutine(HandleEnergyRegen(Time.fixedTime, playerStats.energy_regen_time));
-            }
+            RequestEnergyRegen();
         }
 
         // apply gravity to the player when off the ground
@@ -323,7 +360,31 @@ public class MovementController : MonoBehaviour
         // print($"acceleration this frame: {rb.linearVelocity.ToXZVector2().magnitude - oldSpeed}");
         // print($"grounded: {grounded}, in crouch: {inCrouch}, in dash: {inDash}, in slide: {inSlide}");
         // print($"sliding worth it: {rb.linearVelocity.magnitude > PlayerPhysics.BASE_MAX_SPEED}");
-        print($"current energy: {currEnergy}");
+        print($"current energy: {currEnergy}, current max speed {playerStats.max_move_speed}");
+    }
+
+    private void ShiftComponents(Vector3 offset)
+    {
+        capsuleCollider.center += offset;
+        playerCamera.offset += offset;
+        itemOrigin.transform.localPosition += offset;
+    }
+
+    private void Crouch(bool onGround)
+    {
+        capsuleCollider.height /= 2;
+
+        float yOffset = (onGround ? -1 : 1) * capsuleCollider.height / 2;
+        ShiftComponents(new Vector3(0, yOffset, 0));
+    }
+
+    private void Uncrouch()
+    {
+        itemOrigin.transform.localPosition = CameraController.cameraBaseOffset;
+        playerCamera.offset = CameraController.cameraBaseOffset;
+        capsuleCollider.center = Vector3.zero;
+
+        capsuleCollider.height *= 2;
     }
 
     private IEnumerator HandleDashTimer(float startTime, float duration)
@@ -333,6 +394,12 @@ public class MovementController : MonoBehaviour
 
         while (Time.fixedTime + tolerance < endTime)
         {
+            // push back endTime if the game is paused
+            if (GameManager.instance.CurrentState != GameManager.GameState.Playing)
+            {
+                endTime += Time.fixedDeltaTime;
+            }
+
             timeToDashEnd = endTime - Time.fixedTime;
             // print($"Time to next dash: {timeToDashEnd}");
             yield return new WaitForFixedUpdate();
@@ -348,6 +415,12 @@ public class MovementController : MonoBehaviour
 
         while (Time.fixedTime + tolerance < endTime)
         {
+            // push back endTime if the game is paused
+            if (GameManager.instance.CurrentState != GameManager.GameState.Playing)
+            {
+                endTime += Time.fixedDeltaTime;
+            }
+
             timeToNextEnergy = endTime - Time.fixedTime;
             // print($"Time to next energy: {timeToNextEnergy}");
             yield return new WaitForFixedUpdate();
@@ -373,28 +446,22 @@ public class MovementController : MonoBehaviour
         }
     }
 
-    private void Crouch(bool onGround)
+    // dangerous function... make sure to always reset timeToNextEnergy to zero before stopping HandleEnergyRegen
+    public void RestoreEnergy(int amount)
     {
-        capsuleCollider.height /= 2;
+        if (currEnergy < playerStats.max_energy)
+        {
+            // give the player specified amount energy, but only up to maximum limit
+            currEnergy = System.Math.Min(currEnergy + amount, playerStats.max_energy);
 
-        float yOffset = (onGround ? -1 : 1) * capsuleCollider.height / 2;
-        ShiftComponents(new Vector3(0, yOffset, 0));
-    }
-
-    private void Uncrouch()
-    {
-        itemOrigin.transform.localPosition = CameraController.cameraBaseOffset;
-        playerCamera.offset = CameraController.cameraBaseOffset;
-        capsuleCollider.center = Vector3.zero;
-
-        capsuleCollider.height *= 2;
-    }
-
-    private void ShiftComponents(Vector3 offset)
-    {
-        capsuleCollider.center += offset;
-        playerCamera.offset += offset;
-        itemOrigin.transform.localPosition += offset;
+            // stop regenerating energy if doing so would put player over the max
+            if (currEnergy == playerStats.max_energy)
+            {
+                // make sure to always reset timeToNextEnergy to zero before stopping HandleEnergyRegen
+                StopCoroutine(nameof(HandleEnergyRegen));
+                timeToNextEnergy = 0.0f;
+            }
+        }
     }
 
     /*

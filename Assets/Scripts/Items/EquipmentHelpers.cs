@@ -1,19 +1,32 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 
 public enum EquipmentType
 {
     NONE = 0,
-    ENERGY_SURGE = 1
+    ENERGY_SURGER = 1, // energy buffs
+    VOLATILE_AMMO = 2, // explode on kill
+    SIPHONER = 3, // heal on enemy hit
+    REINFORCEMENT_CIRCUIT = 4, // energy and speed on kill
+    AUGMENTED_JOINTS = 5, // enable dash-jump
+    CLOSE_QUARTERS = 6,
+    SPLIT_SHOT = 7,
+    RICOCHET = 8,
+    PENETRATING_AMMO = 9
 }
 
 public class EquipmentHelpers 
 {
     public static readonly HashSet<EquipmentType> retrivedItems = new HashSet<EquipmentType>();
-    public static readonly EquipmentType[] equipmentOptions = new EquipmentType[] { EquipmentType.ENERGY_SURGE };
+    public static readonly EquipmentType[] equipmentOptions = new EquipmentType[] {
+        //EquipmentType.ENERGY_SURGER,
+        //EquipmentType.VOLATILE_AMMO,
+        //EquipmentType.SIPHONER,
+        //EquipmentType.REINFORCEMENT_CIRCUIT,
+        EquipmentType.AUGMENTED_JOINTS,
+    };
 
-    public static T GetRandWithExclusions<T>(Random randGen, T[] options, HashSet<T> disallowed)
+    public static T GetRandWithExclusions<T>(Random randGen, T[] options, ISet<T> disallowed)
     {
         int selectedIndex = randGen.Next(options.Length);
 

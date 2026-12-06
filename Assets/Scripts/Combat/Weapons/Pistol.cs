@@ -7,16 +7,21 @@ public class Pistol : RangedWeapon
     // Fire gun check if it hits smth 
     protected override void Shoot()
     {
-        // can eventually be replaced with calls to WeaponsComponents --> done
         currentAmmo--;
         Debug.Log("Ammo: " + currentAmmo + "/" + magazineSize);
 
         // Shoot a ray forward from firing origin
-        WeaponComponents.FireSingleHitscan(
+        float damageDealt = WeaponComponents.FireSingleHitscan(
             firingOriginTransform,
             ownerHealth,
             damage,
             range
         );
+
+        // submit request to owner health for regeneration based on damage dealt
+        if (damageDealt > 0)
+        {
+            ownerHealth.RequestLifesteal(damageDealt);
+        }
     }
 }

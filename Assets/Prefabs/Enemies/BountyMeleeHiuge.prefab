@@ -50,7 +50,7 @@ GameObject:
   - component: {fileID: 8670689896560735035}
   - component: {fileID: 6184150075897529522}
   - component: {fileID: 4920188742755974606}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: BountyMeleeHiuge
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -270,7 +270,7 @@ MonoBehaviour:
   BossArenaWalls: {fileID: 0}
   BossArenaColliders: {fileID: 0}
   teleporter: {fileID: 0}
-  basePickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
+  buffPickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
   equipmentPickupPrefab: {fileID: -3027546301303770485, guid: a7cc886a1f1dfbf49ba39ae05549247f, type: 3}
   deathAnimationDuration: 2.4
 --- !u!1001 &5131026631255486120

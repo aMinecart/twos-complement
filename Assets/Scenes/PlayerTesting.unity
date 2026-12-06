@@ -245,6 +245,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthTracker
   maxHealth: 100
+  regenScaling: 0.2
 --- !u!4 &323600392
 Transform:
   m_ObjectHideFlags: 0
@@ -541,7 +542,7 @@ GameObject:
   - component: {fileID: 742806238}
   - component: {fileID: 742806237}
   - component: {fileID: 742806236}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: DummyEnemy (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -563,7 +564,7 @@ MonoBehaviour:
   BossArenaWalls: {fileID: 0}
   BossArenaColliders: {fileID: 0}
   teleporter: {fileID: 0}
-  basePickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
+  buffPickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
   equipmentPickupPrefab: {fileID: -3027546301303770485, guid: a7cc886a1f1dfbf49ba39ae05549247f, type: 3}
   deathAnimationDuration: 5.6
 --- !u!114 &742806237
@@ -579,6 +580,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 100
+  regenScaling: 0.2
 --- !u!65 &742806238
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -959,12 +961,12 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1263121374}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4dd98c8dc56040ffb9ceb2a631fd95d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageTester
-  targetHealth: {fileID: 0}
+  targetHealth: {fileID: 1263121377}
   testDamage: 25
   testHealing: 25
 --- !u!114 &1263121377 stripped
@@ -997,7 +999,7 @@ GameObject:
   - component: {fileID: 1294276024}
   - component: {fileID: 1294276023}
   - component: {fileID: 1294276022}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: DummyEnemy (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1019,7 +1021,7 @@ MonoBehaviour:
   BossArenaWalls: {fileID: 0}
   BossArenaColliders: {fileID: 0}
   teleporter: {fileID: 0}
-  basePickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
+  buffPickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
   equipmentPickupPrefab: {fileID: -3027546301303770485, guid: a7cc886a1f1dfbf49ba39ae05549247f, type: 3}
   deathAnimationDuration: 5.6
 --- !u!114 &1294276023
@@ -1035,6 +1037,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 100
+  regenScaling: 0.2
 --- !u!65 &1294276024
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1232,7 +1235,7 @@ GameObject:
   - component: {fileID: 1477637665}
   - component: {fileID: 1477637664}
   - component: {fileID: 1477637663}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: DummyEnemy (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1254,7 +1257,7 @@ MonoBehaviour:
   BossArenaWalls: {fileID: 0}
   BossArenaColliders: {fileID: 0}
   teleporter: {fileID: 0}
-  basePickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
+  buffPickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
   equipmentPickupPrefab: {fileID: -3027546301303770485, guid: a7cc886a1f1dfbf49ba39ae05549247f, type: 3}
   deathAnimationDuration: 5.6
 --- !u!114 &1477637664
@@ -1270,6 +1273,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 100
+  regenScaling: 0.2
 --- !u!65 &1477637665
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1408,7 +1412,7 @@ GameObject:
   - component: {fileID: 1627777837}
   - component: {fileID: 1627777836}
   - component: {fileID: 1627777835}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: DummyEnemy (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1430,7 +1434,7 @@ MonoBehaviour:
   BossArenaWalls: {fileID: 0}
   BossArenaColliders: {fileID: 0}
   teleporter: {fileID: 0}
-  basePickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
+  buffPickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
   equipmentPickupPrefab: {fileID: -3027546301303770485, guid: a7cc886a1f1dfbf49ba39ae05549247f, type: 3}
   deathAnimationDuration: 5.6
 --- !u!114 &1627777836
@@ -1446,6 +1450,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 100
+  regenScaling: 0.2
 --- !u!65 &1627777837
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1669,6 +1674,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 100
+  regenScaling: 0.2
 --- !u!114 &1691082844
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1710,7 +1716,7 @@ GameObject:
   - component: {fileID: 1758400387}
   - component: {fileID: 1758400386}
   - component: {fileID: 1758400391}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: DummyEnemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1730,6 +1736,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 100
+  regenScaling: 0.2
 --- !u!65 &1758400387
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1838,7 +1845,7 @@ MonoBehaviour:
   BossArenaWalls: {fileID: 0}
   BossArenaColliders: {fileID: 0}
   teleporter: {fileID: 0}
-  basePickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
+  buffPickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
   equipmentPickupPrefab: {fileID: 0}
   deathAnimationDuration: 5.6
 --- !u!4 &1768839616 stripped
@@ -1860,7 +1867,7 @@ GameObject:
   - component: {fileID: 1829830834}
   - component: {fileID: 1829830833}
   - component: {fileID: 1829830832}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: DummyEnemy (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1882,7 +1889,7 @@ MonoBehaviour:
   BossArenaWalls: {fileID: 0}
   BossArenaColliders: {fileID: 0}
   teleporter: {fileID: 0}
-  basePickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
+  buffPickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
   equipmentPickupPrefab: {fileID: -3027546301303770485, guid: a7cc886a1f1dfbf49ba39ae05549247f, type: 3}
   deathAnimationDuration: 5.6
 --- !u!114 &1829830833
@@ -1898,6 +1905,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 100
+  regenScaling: 0.2
 --- !u!65 &1829830834
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2118,7 +2126,7 @@ GameObject:
   - component: {fileID: 2072682654}
   - component: {fileID: 2072682653}
   - component: {fileID: 2072682652}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: DummyEnemy (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2140,7 +2148,7 @@ MonoBehaviour:
   BossArenaWalls: {fileID: 0}
   BossArenaColliders: {fileID: 0}
   teleporter: {fileID: 0}
-  basePickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
+  buffPickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
   equipmentPickupPrefab: {fileID: -3027546301303770485, guid: a7cc886a1f1dfbf49ba39ae05549247f, type: 3}
   deathAnimationDuration: 5.6
 --- !u!114 &2072682653
@@ -2156,6 +2164,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 100
+  regenScaling: 0.2
 --- !u!65 &2072682654
 BoxCollider:
   m_ObjectHideFlags: 0

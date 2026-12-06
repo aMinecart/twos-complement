@@ -58,7 +58,7 @@ MonoBehaviour:
   magazineSize: 4
   reloadTime: 3
   projectilePrefab: {fileID: 6258376407274449733, guid: 99e8ffdaf26884ad0980d99b98870ab2, type: 3}
-  projectileSpeed: 10
+  projectileSpeed: 25
 --- !u!1 &3160360977249859730
 GameObject:
   m_ObjectHideFlags: 0
@@ -713,6 +713,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 100
+  allowLifesteal: 0
+  lifestealScaling: 0.18
 --- !u!114 &-7320979413795158261
 MonoBehaviour:
   m_ObjectHideFlags: 0
