@@ -13,6 +13,7 @@ public class EnemyDeath : MonoBehaviour
 
     [Header("Other")]
     [SerializeField] private BuffPickup basePickupPrefab;
+    [SerializeField] private EquipmentPickup equipmentPickupPrefab;
     [SerializeField] private float deathAnimationDuration = 5.6f;
 
     void Awake()
@@ -42,7 +43,18 @@ public class EnemyDeath : MonoBehaviour
             basePickupPrefab,
             transform.position
         );
-        if(gameObject.tag == "Boss")
+
+        // Spawn random equipment at enemy location (if available)
+        if (equipmentPickupPrefab != null)
+        {
+            EquipmentPickup.CreateRandEquipmentPickup(
+                GameManager.rng,
+                equipmentPickupPrefab,
+                transform.position
+            );
+        }
+
+        if (gameObject.tag == "Boss")
         {
             if(BossArenaWalls != null) BossArenaWalls.SetActive(false);
             if(BossArenaColliders != null) BossArenaColliders.SetActive(false);

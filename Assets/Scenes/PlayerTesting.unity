@@ -564,6 +564,7 @@ MonoBehaviour:
   BossArenaColliders: {fileID: 0}
   teleporter: {fileID: 0}
   basePickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
+  equipmentPickupPrefab: {fileID: -3027546301303770485, guid: a7cc886a1f1dfbf49ba39ae05549247f, type: 3}
   deathAnimationDuration: 5.6
 --- !u!114 &742806237
 MonoBehaviour:
@@ -1019,6 +1020,7 @@ MonoBehaviour:
   BossArenaColliders: {fileID: 0}
   teleporter: {fileID: 0}
   basePickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
+  equipmentPickupPrefab: {fileID: -3027546301303770485, guid: a7cc886a1f1dfbf49ba39ae05549247f, type: 3}
   deathAnimationDuration: 5.6
 --- !u!114 &1294276023
 MonoBehaviour:
@@ -1253,6 +1255,7 @@ MonoBehaviour:
   BossArenaColliders: {fileID: 0}
   teleporter: {fileID: 0}
   basePickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
+  equipmentPickupPrefab: {fileID: -3027546301303770485, guid: a7cc886a1f1dfbf49ba39ae05549247f, type: 3}
   deathAnimationDuration: 5.6
 --- !u!114 &1477637664
 MonoBehaviour:
@@ -1428,6 +1431,7 @@ MonoBehaviour:
   BossArenaColliders: {fileID: 0}
   teleporter: {fileID: 0}
   basePickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
+  equipmentPickupPrefab: {fileID: -3027546301303770485, guid: a7cc886a1f1dfbf49ba39ae05549247f, type: 3}
   deathAnimationDuration: 5.6
 --- !u!114 &1627777836
 MonoBehaviour:
@@ -1835,6 +1839,7 @@ MonoBehaviour:
   BossArenaColliders: {fileID: 0}
   teleporter: {fileID: 0}
   basePickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
+  equipmentPickupPrefab: {fileID: 0}
   deathAnimationDuration: 5.6
 --- !u!4 &1768839616 stripped
 Transform:
@@ -1878,6 +1883,7 @@ MonoBehaviour:
   BossArenaColliders: {fileID: 0}
   teleporter: {fileID: 0}
   basePickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
+  equipmentPickupPrefab: {fileID: -3027546301303770485, guid: a7cc886a1f1dfbf49ba39ae05549247f, type: 3}
   deathAnimationDuration: 5.6
 --- !u!114 &1829830833
 MonoBehaviour:
@@ -2135,6 +2141,7 @@ MonoBehaviour:
   BossArenaColliders: {fileID: 0}
   teleporter: {fileID: 0}
   basePickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
+  equipmentPickupPrefab: {fileID: -3027546301303770485, guid: a7cc886a1f1dfbf49ba39ae05549247f, type: 3}
   deathAnimationDuration: 5.6
 --- !u!114 &2072682653
 MonoBehaviour:

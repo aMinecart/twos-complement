@@ -240,6 +240,7 @@ MonoBehaviour:
   weaponModel: {fileID: 0}
   weaponAnimation: {fileID: 0}
   weaponSound: {fileID: 0}
+  sceneCam: {fileID: 0}
 --- !u!114 &6184150075897529522
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -266,7 +267,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc116301ce3114e70bf8a1fc6bab3c32, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDeath
+  BossArenaWalls: {fileID: 0}
+  BossArenaColliders: {fileID: 0}
+  teleporter: {fileID: 0}
   basePickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
+  equipmentPickupPrefab: {fileID: -3027546301303770485, guid: a7cc886a1f1dfbf49ba39ae05549247f, type: 3}
   deathAnimationDuration: 2.4
 --- !u!1001 &5131026631255486120
 PrefabInstance:

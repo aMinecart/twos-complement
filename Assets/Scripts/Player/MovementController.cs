@@ -23,7 +23,7 @@ public class MovementController : MonoBehaviour
     
     public int currAirJumps { get; private set; } = 0;
     public int currAirDashes { get; private set; } = 0;
-    public int currEnergy { get; private set; } = 3;
+    public int currEnergy { get; private set; } = 2;
     public float timeToNextEnergy { get; private set; } = 0.0f;
 
     // inputs to collision detection system
@@ -228,7 +228,7 @@ public class MovementController : MonoBehaviour
         }
 
         // apply jump force if player meets jump requirements
-        if (attemptJump && (grounded || currAirJumps < playerStats.maxAirJumps && currEnergy > 0))
+        if (attemptJump && (grounded || currAirJumps < playerStats.max_air_jumps && currEnergy > 0))
         {
             // apply jump force to player
             rb.linearVelocity = PlayerPhysics.ApplyVerticalForce(
@@ -247,7 +247,7 @@ public class MovementController : MonoBehaviour
                 currEnergy--;
                 if (timeToNextEnergy == 0.0f)
                 {
-                    StartCoroutine(HandleEnergyRegen(Time.fixedTime, playerStats.energyRegenTime));
+                    StartCoroutine(HandleEnergyRegen(Time.fixedTime, playerStats.energy_regen_time));
                 }
             }
         }
@@ -255,7 +255,7 @@ public class MovementController : MonoBehaviour
         // apply dash force if player meets dash requirements
         if (attemptDash && !inDash && wishDir != Vector3.zero &&
             currEnergy > 0 &&
-            (grounded || currAirDashes < playerStats.maxAirDashes))
+            (grounded || currAirDashes < playerStats.max_air_dashes))
         {
             // end crouch if player was crouching
             if (inCrouch)
@@ -300,7 +300,7 @@ public class MovementController : MonoBehaviour
             currEnergy--;
             if (timeToNextEnergy == 0.0f)
             {
-                StartCoroutine(HandleEnergyRegen(Time.fixedTime, playerStats.energyRegenTime));
+                StartCoroutine(HandleEnergyRegen(Time.fixedTime, playerStats.energy_regen_time));
             }
         }
 
@@ -357,9 +357,19 @@ public class MovementController : MonoBehaviour
 
         // regenerate 1 energy and continue regeneration if needed
         currEnergy++;
-        if (currEnergy < playerStats.maxEnergy)
+        if (currEnergy < playerStats.max_energy)
         {
             StartCoroutine(HandleEnergyRegen(Time.fixedTime, duration));
+        }
+    }
+
+    public void RequestEnergyRegen()
+    {
+        // verify the player is not at max energy and energy is not already regenerating
+        if (currEnergy < playerStats.max_energy && timeToNextEnergy == 0.0f)
+        {
+            // safe to begin energy regeneration
+            StartCoroutine(HandleEnergyRegen(Time.fixedTime, playerStats.energy_regen_time));
         }
     }
 

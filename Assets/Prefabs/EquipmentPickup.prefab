@@ -12,9 +12,9 @@ GameObject:
   - component: {fileID: 7088459604856251657}
   - component: {fileID: 6408979739488433476}
   - component: {fileID: 8072333756978582060}
-  - component: {fileID: 4580489848919454108}
+  - component: {fileID: -3027546301303770485}
   m_Layer: 0
-  m_Name: PickupBase
+  m_Name: EquipmentPickup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -113,7 +113,7 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.5
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &4580489848919454108
+--- !u!114 &-3027546301303770485
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -122,8 +122,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 6324055022712148383}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b71a5d42b8a786347b5e010100142b17, type: 3}
+  m_Script: {fileID: 11500000, guid: 89f248012bec8c24e9899d96055110c5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BuffPickup
-  buffType: 0
-  buffAmount: 0
+  m_EditorClassIdentifier: Assembly-CSharp::EquipmentPickup
+  equipment: 0
