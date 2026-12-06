@@ -12,7 +12,7 @@ public class EnemyDeath : MonoBehaviour
     private EnemyAnimationController animationController;
 
     [Header("Other")]
-    [SerializeField] private BuffPickup basePickupPrefab;
+    [SerializeField] private BuffPickup buffPickupPrefab;
     [SerializeField] private EquipmentPickup equipmentPickupPrefab;
     [SerializeField] private float deathAnimationDuration = 5.6f;
 
@@ -37,12 +37,19 @@ public class EnemyDeath : MonoBehaviour
 
     private void HandleDeath()
     {
-        // Spawn random buff at enemy location
-        BuffPickup.CreateRandBuffPickup(
-            GameManager.rng,
-            basePickupPrefab,
-            transform.position
-        );
+        if (buffPickupPrefab != null)
+        {
+            // Spawn random buff at enemy location
+            BuffPickup.CreateRandBuffPickup(
+                GameManager.rng,
+                buffPickupPrefab,
+                transform.position
+            );
+        }
+        else
+        {
+            Debug.LogError($"Enemy {name} lacks a buff base object. Please assign its prefab a base for buffPickupPrefab");
+        }
 
         // Spawn random equipment at enemy location (if available)
         if (equipmentPickupPrefab != null)
