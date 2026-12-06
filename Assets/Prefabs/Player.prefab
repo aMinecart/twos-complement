@@ -46,6 +46,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlasmaGun
   weaponId: PlasmaGun
+  ownedAtStart: 1
   damage: 50
   fireRate: 1
   range: 50
@@ -105,6 +106,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shotgun
   weaponId: 
+  ownedAtStart: 1
   damage: 10
   fireRate: 2
   range: 30
@@ -701,6 +703,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e4f3a90c10d62904b88d3ebfebf7b536, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerManager
+  playerStats: {fileID: 11400000, guid: cafff0f0b6cfbfb4cba05fde6070014a, type: 2}
 --- !u!114 &-5584147671675708098
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -859,6 +862,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Pistol
   weaponId: 
+  ownedAtStart: 1
   damage: 10
   fireRate: 0.25
   range: 50

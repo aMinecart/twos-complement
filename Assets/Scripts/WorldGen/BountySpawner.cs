@@ -42,7 +42,7 @@ public class BountySpawner : MonoBehaviour
         float normH = 0f;
         bool found = false;
 
-          for (int attempt = 0; attempt < maxAttempts; attempt++)
+        for (int attempt = 0; attempt < maxAttempts; attempt++)
         {
             xPos = 1f*Random.Range(1,449);
             zPos = 1f*Random.Range(1,449);

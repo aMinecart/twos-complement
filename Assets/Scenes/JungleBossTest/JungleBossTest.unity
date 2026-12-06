@@ -918,14 +918,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3807821349563724475, guid: 5209c41bb3464ab4bb77f099af2e5aa6, type: 3}
-      propertyPath: m_Materials.Array.size
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 3807821349563724475, guid: 5209c41bb3464ab4bb77f099af2e5aa6, type: 3}
-      propertyPath: 'm_Materials.Array.data[5]'
-      value: 
-      objectReference: {fileID: -382652638819485698, guid: 7686fc3aace8e0e4db9f4dbf379b6fcf, type: 3}
     - target: {fileID: 4310094650038564604, guid: 5209c41bb3464ab4bb77f099af2e5aa6, type: 3}
       propertyPath: m_Camera
       value: 
