@@ -2,7 +2,9 @@ using UnityEngine;
 
 public class BuildingSpawner : MonoBehaviour
 {
-    public GameObject prefab;
+    public GameObject prefab1;
+    public GameObject prefab2;
+    public GameObject prefab3;
     public int size = 5;
 
     [Header("Valid building height (normalized 0-1)")]
@@ -21,18 +23,26 @@ public class BuildingSpawner : MonoBehaviour
         {
             for (int m = 1; m < 2*size; m++)
             {
+                Random.InitState(n*50+m);
+                
                 float xPos = 450f*(n+1f)/(2f*size+2f);
                 float zPos = 450f*(m+1f)/(2f*size+2f);
                 //float normH = heights[(int)(4.55333333*zPos), (int)(4.55333333*xPos)];
-                float yPos = 29.5f; //normH * heightScale;
+                float yPos = 33f; //normH * heightScale;
     
                 int mzMag = mazeGen[n, m];
     
                 if (mzMag == 0)
                 {
-                    GameObject building = Instantiate(prefab, transform);
+                    int pref = Random.Range(0,3);
+                    GameObject building;
+                    float building_yaw = Random.Range(0,4)*90f;
+                    if(pref==0) building = Instantiate(prefab1, transform);
+                    else if(pref==1) building = Instantiate(prefab2, transform);
+                    else building = Instantiate(prefab3, transform);
     
                     building.transform.localPosition = new Vector3(xPos, yPos, zPos);
+                    building.transform.rotation = Quaternion.Euler(new Vector3(0f, building_yaw, 0f));
                 }
             }
         }

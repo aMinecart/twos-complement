@@ -2,14 +2,17 @@ using UnityEngine;
 
 public class TreeSpawner2 : MonoBehaviour
 {
-    public GameObject prefab;
+    public GameObject prefab1;
+    public GameObject prefab2;
+    public GameObject prefab3;
+    public GameObject prefab4;
     public int numberOfInstances = 15000;
 
     [Header("Valid tree height (normalized 0-1)")]
     public float minNormHeight = 0.30f;
     public float maxNormHeight = 0.44f;
 
-    public void GenTrees(int[,] mazeGen, float[,] heights)
+    public void GenTrees(int[,] mazeGen, float[,] heights, float[] endPos)
     {
         float heightScale = 50f;
         if (Terrain.activeTerrain != null)
@@ -19,8 +22,10 @@ public class TreeSpawner2 : MonoBehaviour
  
         for (int i = 0; i < numberOfInstances; i++)
         {
+            Random.InitState(i);
             float xPos = 1f*Random.Range(1,449);
             float zPos = 1f*Random.Range(1,449);
+            if(Mathf.Sqrt(Mathf.Pow(xPos-endPos[0],2f)+Mathf.Pow(zPos-endPos[1],2f))<25f) continue;
             float normH = heights[(int)(4.55333333*zPos), (int)(4.55333333*xPos)];
             float yPos = normH * heightScale;
  
@@ -34,9 +39,21 @@ public class TreeSpawner2 : MonoBehaviour
  
             if ((mzMag > 0.025f) && (mzMag < 0.4f) && (normH > minNormHeight) && (normH < maxNormHeight))
             {
-                GameObject tree = Instantiate(prefab, transform);
+                Random.InitState((int)(450*xPos+yPos));
+                int pref = Random.Range(0,4);
+                GameObject tree;
+                float tree_scale = Mathf.Pow(2f,Random.Range(-1f,0f));
+                float tree_yaw = Random.Range(0f,360f);
+                float tree_pitch = Random.Range(-8f,8f);
+                float tree_roll = Random.Range(-8f,8f);
+                if(pref==0) tree = Instantiate(prefab1, transform);
+                else if(pref==1) tree = Instantiate(prefab2, transform);
+                else if(pref==2) tree = Instantiate(prefab3, transform);
+                else tree = Instantiate(prefab4, transform);
  
                 tree.transform.localPosition = new Vector3(xPos, yPos - 1.5f, zPos);
+                tree.transform.localScale *= tree_scale;
+                tree.transform.rotation = Quaternion.Euler(new Vector3(tree_pitch, tree_yaw, tree_roll));
             }
         }
     }

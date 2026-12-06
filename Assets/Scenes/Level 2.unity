@@ -176,12 +176,28 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2993359384117309668, guid: 571b95ea7a9946a4c9527def14f19510, type: 3}
+      propertyPath: prefab1
+      value: 
+      objectReference: {fileID: 7842762994227154148, guid: fdc3475eaae344c4a83cd570c7c6c968, type: 3}
+    - target: {fileID: 2993359384117309668, guid: 571b95ea7a9946a4c9527def14f19510, type: 3}
+      propertyPath: prefab2
+      value: 
+      objectReference: {fileID: 4363557934882247961, guid: fd5d43359ea0cff448b84c545a2c96ee, type: 3}
+    - target: {fileID: 2993359384117309668, guid: 571b95ea7a9946a4c9527def14f19510, type: 3}
+      propertyPath: prefab3
+      value: 
+      objectReference: {fileID: 1537497466122648415, guid: 867e3d04d52e6914b88d9a3e0b0aa162, type: 3}
+    - target: {fileID: 2993359384117309668, guid: 571b95ea7a9946a4c9527def14f19510, type: 3}
+      propertyPath: prefab4
+      value: 
+      objectReference: {fileID: 8999140581561005830, guid: f14b797b6b53a1b4d8b96c240d337742, type: 3}
+    - target: {fileID: 2993359384117309668, guid: 571b95ea7a9946a4c9527def14f19510, type: 3}
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2993359384117309668, guid: 571b95ea7a9946a4c9527def14f19510, type: 3}
       propertyPath: numberOfInstances
-      value: 15000
+      value: 6000
       objectReference: {fileID: 0}
     - target: {fileID: 3106495629958071053, guid: 571b95ea7a9946a4c9527def14f19510, type: 3}
       propertyPath: width
@@ -203,6 +219,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: WorldGen
       objectReference: {fileID: 0}
+    - target: {fileID: 3138037724165960587, guid: 571b95ea7a9946a4c9527def14f19510, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3525494551330739110, guid: 571b95ea7a9946a4c9527def14f19510, type: 3}
       propertyPath: m_LocalScale.x
       value: 45
@@ -217,7 +237,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3525494551330739110, guid: 571b95ea7a9946a4c9527def14f19510, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 29.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3525494551330739110, guid: 571b95ea7a9946a4c9527def14f19510, type: 3}
       propertyPath: m_LocalPosition.z
@@ -238,6 +258,14 @@ PrefabInstance:
     - target: {fileID: 7166780335296567660, guid: 571b95ea7a9946a4c9527def14f19510, type: 3}
       propertyPath: m_Name
       value: TreeSpawner2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7166780335296567660, guid: 571b95ea7a9946a4c9527def14f19510, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8122776432227323427, guid: 571b95ea7a9946a4c9527def14f19510, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -277,7 +305,7 @@ MonoBehaviour:
   lvlSeed: 42
   mazeSize: 5
   player: {fileID: 1116759369}
-  lvlEnd: {fileID: 805293084389569848, guid: 548181cedaee0054ea3bef89c164198d, type: 3}
+  lvlEnd: {fileID: 4166754956867004469, guid: 4ffe626da325985418c42a66eddb3227, type: 3}
 --- !u!4 &229250965 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8708670236375641458, guid: 571b95ea7a9946a4c9527def14f19510, type: 3}
@@ -665,7 +693,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a0a65aba056fb64d972250bb541fa80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuildingSpawner
-  prefab: {fileID: 805293084389569848, guid: 548181cedaee0054ea3bef89c164198d, type: 3}
+  prefab1: {fileID: 5645238594108183929, guid: 72df95f8a25014443948d7890123d0cf, type: 3}
+  prefab2: {fileID: 4382061435985668735, guid: ebe867fce57f04540a8f731689c90a4a, type: 3}
+  prefab3: {fileID: 2948074320187956205, guid: e9dc812fd8c886b45a1b43682b0088d4, type: 3}
   size: 5
   minNormHeight: 0.3
   maxNormHeight: 0.44
@@ -813,8 +843,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dfc3c5a164d95ae4f8028791f795da4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TreeSpawner2
-  prefab: {fileID: 3783213976052332230, guid: 9777b88291332dd4586ba993ac921ea0, type: 3}
-  numberOfInstances: 15000
+  prefab1: {fileID: 7842762994227154148, guid: fdc3475eaae344c4a83cd570c7c6c968, type: 3}
+  prefab2: {fileID: 4363557934882247961, guid: fd5d43359ea0cff448b84c545a2c96ee, type: 3}
+  prefab3: {fileID: 1537497466122648415, guid: 867e3d04d52e6914b88d9a3e0b0aa162, type: 3}
+  prefab4: {fileID: 8999140581561005830, guid: f14b797b6b53a1b4d8b96c240d337742, type: 3}
+  numberOfInstances: 6000
   minNormHeight: 0.3
   maxNormHeight: 0.44
 --- !u!4 &1851121003 stripped

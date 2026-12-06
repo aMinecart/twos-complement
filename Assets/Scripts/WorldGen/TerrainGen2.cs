@@ -40,14 +40,29 @@ public class TerrainGen2 : MonoBehaviour
         int[,] mazeGen = generateMaze(mazeSize, lvlSeed);
         int[,] wallGen = genWalls(mazeSize);
 
+        int[,] visited = new int[2*mazeSize+1,2*mazeSize+1];
+        int[] foundEnd = findEnd(1, 1, mazeGen, visited);
+        Debug.Log(string.Format("dist: {0:D}; X: {1:D}; Z: {2:D}", foundEnd[0], foundEnd[1], foundEnd[2]));
+        float[] endPos = {450f*(foundEnd[1]+1f)/(2f*mazeSize+2f), 450f*(foundEnd[2]+1f)/(2f*mazeSize+2f)};
+
         for (int z = 0; z < resolution; z++)
         {
             for (int x = 0; x < resolution; x++)
             {
                 float worldX = x * sampleScale;
                 float worldZ = z * sampleScale;
+                float endX = (450f*(foundEnd[1]+1f)/(2f*mazeSize+2f));
+                float endZ = (450f*(foundEnd[2]+1f)/(2f*mazeSize+2f));
 
                 float h = HeightFunction(worldX, worldZ, wallGen);
+
+                float endD = Mathf.Sqrt(Mathf.Pow((worldX*450f/2049f)-endX,2f)+Mathf.Pow((worldZ*450f/2049f)-endZ,2f));
+                if(endD<25f) h = 0.2f;
+                else if (endD<37.5f) 
+                {
+                    float intrEnd = intr((endD-25f)/12.5f);
+                    h = intrEnd*h + 0.2f*(1f-intrEnd);
+                }
 
                 heights[z, x] = Mathf.Clamp01(h);
             }
@@ -63,11 +78,14 @@ public class TerrainGen2 : MonoBehaviour
         // Optional: generate colors/material
         GenerateTerrainTexture(data, heights, mazeGen);
 
-        int[,] visited = new int[2*mazeSize+1,2*mazeSize+1];
-        int[] foundEnd = findEnd(1, 1, mazeGen, visited);
-        Debug.Log(string.Format("dist: {0:D}; X: {1:D}; Z: {2:D}", foundEnd[0], foundEnd[1], foundEnd[2]));
         GameObject endStructure = Instantiate(lvlEnd, transform);
-        endStructure.transform.localPosition = new Vector3(450f*(foundEnd[1]+1f)/(2f*mazeSize+2f), 20, 450f*(foundEnd[2]+1f)/(2f*mazeSize+2f));
+        endStructure.transform.localPosition = new Vector3(450f*(foundEnd[1]+1f)/(2f*mazeSize+2f), 20f, 450f*(foundEnd[2]+1f)/(2f*mazeSize+2f));
+        float end_yaw = 0f;
+        if (mazeGen[foundEnd[1]+1,foundEnd[2]]==1) end_yaw = 180f;
+        else if (mazeGen[foundEnd[1]-1,foundEnd[2]]==1) end_yaw = 0f;
+        else if (mazeGen[foundEnd[1],foundEnd[2]+1]==1) end_yaw = 90f;
+        else end_yaw = 270f;
+        endStructure.transform.rotation = Quaternion.Euler(new Vector3(0f, end_yaw, 0f));
 
         BuildingSpawner building_spawner = transform.parent.GetComponentInChildren<BuildingSpawner>();
 
@@ -80,7 +98,7 @@ public class TerrainGen2 : MonoBehaviour
 
         if (tree_spawner != null)
         {
-            tree_spawner.GenTrees(mazeGen, heights);
+            tree_spawner.GenTrees(mazeGen, heights, endPos);
         }
 
         //Builds the Navmesh after the map is generated :D
