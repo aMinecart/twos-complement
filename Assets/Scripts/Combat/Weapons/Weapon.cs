@@ -7,6 +7,10 @@ public abstract class Weapon : MonoBehaviour
     // Stable identifier used by inventory and save system
     [SerializeField] private string weaponId;
     public string WeaponId => weaponId;
+    
+    // Determines whether the weapon is owned at the start of a run
+    [SerializeField] private bool ownedAtStart = true;
+    public bool OwnedAtStart => ownedAtStart;
 
     // Shared weapon stats
     [SerializeField] protected float damage;

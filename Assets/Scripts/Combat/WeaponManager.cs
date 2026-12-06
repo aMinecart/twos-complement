@@ -87,10 +87,24 @@ public class WeaponManager : MonoBehaviour
 
     void Start()
     {
-        // Register weapons attached to the player
+        // Register starting weapons and exclude locked weapons
         foreach (Weapon weapon in GetComponentsInChildren<Weapon>(includeInactive: true))
         {
-            if (weapon != null && !weapons.Contains(weapon))
+            if (weapon == null)
+                continue;
+
+            if (!weapon.OwnedAtStart)
+            {
+                weapons.Remove(weapon);
+                weapon.enabled = false;
+
+                if (weapon.WeaponModel != null)
+                    weapon.WeaponModel.SetActive(false);
+
+                continue;
+            }
+
+            if (!weapons.Contains(weapon))
             {
                 weapons.Add(weapon);
             }
