@@ -155,6 +155,7 @@ MonoBehaviour:
   range: 2
   firingOriginTransform: {fileID: 1514050344}
   ownerHealth: {fileID: 323600391}
+  ownerStats: {fileID: 0}
   weaponModel: {fileID: 0}
   weaponAnimation: {fileID: 0}
   weaponSound: {fileID: 0}
@@ -544,9 +545,9 @@ GameObject:
   - component: {fileID: 742806238}
   - component: {fileID: 742806237}
   - component: {fileID: 742806236}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: DummyEnemy (4)
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -949,6 +950,7 @@ MonoBehaviour:
   range: 2
   firingOriginTransform: {fileID: 1768839616}
   ownerHealth: {fileID: 1263121377}
+  ownerStats: {fileID: 0}
   weaponModel: {fileID: 0}
   weaponAnimation: {fileID: 0}
   weaponSound: {fileID: 0}
@@ -1003,9 +1005,9 @@ GameObject:
   - component: {fileID: 1294276024}
   - component: {fileID: 1294276023}
   - component: {fileID: 1294276022}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: DummyEnemy (1)
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1240,9 +1242,9 @@ GameObject:
   - component: {fileID: 1477637665}
   - component: {fileID: 1477637664}
   - component: {fileID: 1477637663}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: DummyEnemy (5)
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1418,9 +1420,9 @@ GameObject:
   - component: {fileID: 1627777837}
   - component: {fileID: 1627777836}
   - component: {fileID: 1627777835}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: DummyEnemy (6)
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1724,9 +1726,9 @@ GameObject:
   - component: {fileID: 1758400387}
   - component: {fileID: 1758400386}
   - component: {fileID: 1758400391}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: DummyEnemy
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1876,9 +1878,9 @@ GameObject:
   - component: {fileID: 1829830834}
   - component: {fileID: 1829830833}
   - component: {fileID: 1829830832}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: DummyEnemy (2)
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2136,9 +2138,9 @@ GameObject:
   - component: {fileID: 2072682654}
   - component: {fileID: 2072682653}
   - component: {fileID: 2072682652}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: DummyEnemy (3)
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
