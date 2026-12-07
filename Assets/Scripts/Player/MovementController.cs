@@ -44,6 +44,12 @@ public class MovementController : MonoBehaviour
 
     public void OnLook(InputAction.CallbackContext context)
     {
+        //movement stops when paused/death screen 
+        if(Time.timeScale == 0f)
+        {
+            return; 
+        }
+
         Vector2 readVal = context.ReadValue<Vector2>();
         lookInputDir = new Vector2(
             lookInputDir.x + playerStats.look_sensitivity * readVal.x,
@@ -57,7 +63,7 @@ public class MovementController : MonoBehaviour
 
     public void OnJump(InputAction.CallbackContext context)
     {
-        if (context.performed)
+        if (context.performed && Time.timeScale > 0f)
         {
             attemptJump = true;
         }
@@ -70,7 +76,7 @@ public class MovementController : MonoBehaviour
 
     public void OnDash(InputAction.CallbackContext context)
     {
-        if (context.performed)
+        if (context.performed && Time.timeScale > 0f)
         {
             attemptDash = true;
         }
