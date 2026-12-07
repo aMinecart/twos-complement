@@ -551,17 +551,6 @@ MonoBehaviour:
   numberOfInstances: 5000
   minNormHeight: 0.3
   maxNormHeight: 0.44
---- !u!114 &891530417 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5333129726677619612, guid: 6505860a594c55145820a3701490218b, type: 3}
-  m_PrefabInstance: {fileID: 180918328323750265}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1001 &1028621984
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -925,58 +914,6 @@ PrefabInstance:
     - target: {fileID: 1847556792027888239, guid: 6505860a594c55145820a3701490218b, type: 3}
       propertyPath: m_Name
       value: UI All-In-One
-      objectReference: {fileID: 0}
-    - target: {fileID: 3611835670061738067, guid: 6505860a594c55145820a3701490218b, type: 3}
-      propertyPath: heatPercentageText
-      value: 
-      objectReference: {fileID: 891530417}
-    - target: {fileID: 6883967579797244289, guid: 6505860a594c55145820a3701490218b, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6883967579797244289, guid: 6505860a594c55145820a3701490218b, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6883967579797244289, guid: 6505860a594c55145820a3701490218b, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6883967579797244289, guid: 6505860a594c55145820a3701490218b, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6883967579797244289, guid: 6505860a594c55145820a3701490218b, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6883967579797244289, guid: 6505860a594c55145820a3701490218b, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8517933606888400480, guid: 6505860a594c55145820a3701490218b, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8517933606888400480, guid: 6505860a594c55145820a3701490218b, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8517933606888400480, guid: 6505860a594c55145820a3701490218b, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8517933606888400480, guid: 6505860a594c55145820a3701490218b, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8517933606888400480, guid: 6505860a594c55145820a3701490218b, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8517933606888400480, guid: 6505860a594c55145820a3701490218b, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
