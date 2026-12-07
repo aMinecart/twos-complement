@@ -747,7 +747,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TeleporterCode
   interactUI: {fileID: 8890177250902058525}
-  nextSceneName: 
+  nextSceneName: EndScreen
   isFinalExit: 1
 --- !u!1 &8108455161843536521
 GameObject:
@@ -1074,7 +1074,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1283191048574230185, guid: c71951a051a1eac42a49ac686ec53a94, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.5
+      value: 0.35
       objectReference: {fileID: 0}
     - target: {fileID: 1283191048574230185, guid: c71951a051a1eac42a49ac686ec53a94, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1120,6 +1120,10 @@ PrefabInstance:
       propertyPath: BossArenaWalls
       value: 
       objectReference: {fileID: 8606163542982020556}
+    - target: {fileID: 6816579592923744990, guid: c71951a051a1eac42a49ac686ec53a94, type: 3}
+      propertyPath: buffPickupPrefab
+      value: 
+      objectReference: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
     - target: {fileID: 6816579592923744990, guid: c71951a051a1eac42a49ac686ec53a94, type: 3}
       propertyPath: BossArenaColliders
       value: 
