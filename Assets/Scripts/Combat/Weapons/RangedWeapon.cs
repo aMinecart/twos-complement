@@ -1,10 +1,6 @@
 using System.Collections;
 using UnityEngine;
 
-// TODO:
-// - Coordinate initial magazine setup with saved ammunition restoration
-// so Start() doesnt overwrite ammunition restored earlier
-
 // shared functionality for all weapons that use ammo and can reload
 public abstract class RangedWeapon : Weapon
 {
@@ -29,9 +25,9 @@ public abstract class RangedWeapon : Weapon
     protected abstract void Shoot();
 
     public override bool IsCrosshairDimmed => isReloading || currentAmmo <= 0;
-    
-    // set ammo to full when the script first stats
-    void Start()
+
+    // Initialize ammo before the save system restores saved values
+    protected virtual void Awake()
     {
         currentAmmo = magazineSize;
     }
