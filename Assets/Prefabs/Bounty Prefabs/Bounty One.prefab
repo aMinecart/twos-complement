@@ -267,6 +267,7 @@ MonoBehaviour:
   visionAngle: 120
   runDistance: 15
   speed: 3
+  heatRate: 0.25
 --- !u!114 &3654335343874588182
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -368,6 +369,7 @@ MonoBehaviour:
   range: 50
   firingOriginTransform: {fileID: 4189046952133435559}
   ownerHealth: {fileID: 837779851038279820}
+  ownerStats: {fileID: 0}
   weaponModel: {fileID: 0}
   weaponAnimation: {fileID: 0}
   weaponSound: {fileID: 0}
@@ -537,6 +539,7 @@ MonoBehaviour:
   attackRange: 4
   visionAngle: 120
   speed: 3
+  heatRate: 0.25
 --- !u!114 &8501310497333837455
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -601,6 +604,7 @@ MonoBehaviour:
   range: 4
   firingOriginTransform: {fileID: 5770607541529891428}
   ownerHealth: {fileID: 0}
+  ownerStats: {fileID: 0}
   weaponModel: {fileID: 0}
   weaponAnimation: {fileID: 0}
   weaponSound: {fileID: 0}
@@ -784,6 +788,7 @@ MonoBehaviour:
   visionAngle: 120
   runDistance: 15
   speed: 3
+  heatRate: 0.25
 --- !u!114 &585666358530550801
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -885,6 +890,7 @@ MonoBehaviour:
   range: 50
   firingOriginTransform: {fileID: 3898268614517432891}
   ownerHealth: {fileID: 2358987752502742242}
+  ownerStats: {fileID: 0}
   weaponModel: {fileID: 0}
   weaponAnimation: {fileID: 0}
   weaponSound: {fileID: 0}
@@ -1036,6 +1042,7 @@ MonoBehaviour:
   visionAngle: 120
   runDistance: 15
   speed: 3
+  heatRate: 0.25
 --- !u!114 &8180360561946192081
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1137,6 +1144,7 @@ MonoBehaviour:
   range: 50
   firingOriginTransform: {fileID: 7475276553305134153}
   ownerHealth: {fileID: 8121823583582434325}
+  ownerStats: {fileID: 0}
   weaponModel: {fileID: 0}
   weaponAnimation: {fileID: 0}
   weaponSound: {fileID: 0}
@@ -1444,6 +1452,10 @@ PrefabInstance:
     - target: {fileID: 2527617667301959907, guid: c64f8908e25c1a64cafa9654184da894, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5947481985234342121, guid: c64f8908e25c1a64cafa9654184da894, type: 3}
+      propertyPath: m_Type
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6525758376874777917, guid: c64f8908e25c1a64cafa9654184da894, type: 3}
       propertyPath: m_Name

@@ -105,8 +105,13 @@ public class DeathScreen : MonoBehaviour
     IEnumerator Sequence()
     {
         Time.timeScale = 0f; 
+        background.interactable = true; 
+        background.blocksRaycasts = true; 
+
         yield return Fade(background, backgroundFade, null); 
         titleRect.localScale = Vector3.one * titleStartScale; 
+        titleGroup.interactable = true; 
+        titleGroup.blocksRaycasts = true; 
         yield return Fade(titleGroup, titleFade, titleRect); 
 
         yield return new WaitForSecondsRealtime(buttonDelay); 
