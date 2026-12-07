@@ -810,6 +810,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MilitaryBossTree
   minimumCombatDistance: 8
+  preferredCombatDistance: 15
   playerAimHeight: 1
   slashInterval: 0.4
   comboCooldown: 2
