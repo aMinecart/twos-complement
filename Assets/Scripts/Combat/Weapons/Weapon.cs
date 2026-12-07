@@ -7,6 +7,10 @@ public abstract class Weapon : MonoBehaviour
     // Stable identifier used by inventory and save system
     [SerializeField] private string weaponId;
     public string WeaponId => weaponId;
+    
+    // Determines whether the weapon is owned at the start of a run
+    [SerializeField] private bool ownedAtStart = true;
+    public bool OwnedAtStart => ownedAtStart;
 
     // Shared weapon stats
     [SerializeField] protected float damage;
@@ -27,7 +31,7 @@ public abstract class Weapon : MonoBehaviour
 
     //CROSSHAIR UI 
     public Transform FiringOrigin => firingOriginTransform; 
-    public float Range =>range; 
+    public float Range => range; 
     public virtual CrosshairStyle Style => CrosshairStyle.Cross; 
     public virtual float CrosshairSpreadAngle => 0f; 
     public virtual float CrosshairFireKick => 8f; 
@@ -41,7 +45,10 @@ public abstract class Weapon : MonoBehaviour
     public void Initialize(HealthTracker owner, Transform origin)
     {
         ownerHealth = owner;
-        if(firingOriginTransform == null) firingOriginTransform = origin;
+        if (firingOriginTransform == null)
+        {
+            firingOriginTransform = origin;
+        }
     }
 
     public void ModifyFireRate(float multiplier)

@@ -58,7 +58,7 @@ MonoBehaviour:
   magazineSize: 4
   reloadTime: 3
   projectilePrefab: {fileID: 6258376407274449733, guid: 99e8ffdaf26884ad0980d99b98870ab2, type: 3}
-  projectileSpeed: 10
+  projectileSpeed: 25
 --- !u!1 &3160360977249859730
 GameObject:
   m_ObjectHideFlags: 0
@@ -324,7 +324,6 @@ GameObject:
   - component: {fileID: 8594699368722953663}
   - component: {fileID: 6040458594501993499}
   - component: {fileID: 5850317871984665783}
-  - component: {fileID: 3493042549601224085}
   - component: {fileID: 8828159628091250056}
   - component: {fileID: 6501752145453043223}
   m_Layer: 0
@@ -714,6 +713,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 100
+  allowLifesteal: 0
+  lifestealScaling: 0.18
 --- !u!114 &-7320979413795158261
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -774,18 +775,6 @@ MonoBehaviour:
   equippedWeapons: []
   maxEquippedWeapons: 4
   autoEquipStartingWeapons: 1
---- !u!114 &3493042549601224085
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5720902316750530133}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 27d3e01f67431b048b89310fbdffe651, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EquipmentManager
 --- !u!114 &8828159628091250056
 MonoBehaviour:
   m_ObjectHideFlags: 0

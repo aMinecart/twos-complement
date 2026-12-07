@@ -20,8 +20,11 @@ public class GameManager : MonoBehaviour
     public GameState CurrentState { get; private set; } = GameState.Playing;
     public event Action<GameState> OnGameStateChanged;
     [SerializeField] private string startingScene = "SampleScene";
+
     public int CurrentLevel { get; private set; } = 1;
     public static int runSeed = 0;
+
+    public static bool explodeOnDeath { get; private set; } = false;
 
     [RuntimeInitializeOnLoadMethod]
     private static void Initialization()
@@ -123,15 +126,8 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene(sceneName);
     }
 
-    // Start is called before the first frame update
-    void Start()
+    public void SetExplodeOnKill(bool state)
     {
-
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-
+        explodeOnDeath = state;
     }
 }
