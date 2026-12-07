@@ -15,7 +15,8 @@ public class Pistol : RangedWeapon
             firingOriginTransform,
             ownerHealth,
             damage,
-            range
+            range,
+            closeRangeBuffed: ownerStats != null && ownerStats.give_weak_point_buff
         );
 
         // submit request to owner health for regeneration based on damage dealt

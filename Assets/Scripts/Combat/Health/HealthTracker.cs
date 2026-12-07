@@ -1,4 +1,5 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class HealthTracker : MonoBehaviour
@@ -38,6 +39,11 @@ public class HealthTracker : MonoBehaviour
         // Ignore invalid damage or additional hits after death
         if (isDead || damage <= 0f) return;
         currentHealth = MathF.Max(currentHealth - damage * (1 - damageResist), 0f);
+
+        if(gameObject.TryGetComponent<UnityEngine.AI.NavMeshAgent>(out UnityEngine.AI.NavMeshAgent navMeshAgent))
+        {
+            navMeshAgent.SetDestination(PlayerReference.Instance.transform.position);
+        }
 
         Debug.Log("Took " + damage + " damage. Health: " + currentHealth);
 

@@ -10,7 +10,7 @@ using UnityEditor;
 public class MainMenu : MonoBehaviour
 {
     [Header("Scenes")]
-    [SerializeField] private string levelScene = "UITesting"; //CHANGE TO THE FIRST LEVEL SCENE!!!!
+    [SerializeField] private string levelScene = "Level 1"; //CHANGE TO THE FIRST LEVEL SCENE!!!!
 
     [Header("fade")]
     [SerializeField] private CanvasGroup fadeGroup; 
@@ -54,6 +54,11 @@ public class MainMenu : MonoBehaviour
 #if UNITY_EDITOR
         EditorApplication.isPlaying = false;
 #endif
+    }
+
+    public void GoMainMenu()
+    {
+        SceneManager.LoadScene("MainMenu");
     }
 
      private IEnumerator StartRun()

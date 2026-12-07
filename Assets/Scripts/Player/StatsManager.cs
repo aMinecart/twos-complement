@@ -56,6 +56,7 @@ public class StatsManager : MonoBehaviour
     // item control values
     public float reinforcement_buff_duration { get; private set; } = 1.05f;
     public float reinforcement_speed_multiplier { get; private set; } = 1.4f;
+    public bool give_weak_point_buff { get; private set; } = false;
 
     void Start()
     {
@@ -200,11 +201,15 @@ public class StatsManager : MonoBehaviour
                 break;
 
             case EquipmentType.REINFORCEMENT_CIRCUIT:
-                PlayerReference.Instance.EnemyDied += TriggerReinforcement; // give player stamina reset and speed boost enemy death
+                PlayerReference.EnemyDied += TriggerReinforcement; // give player stamina reset and speed boost enemy death
                 break;
 
             case EquipmentType.AUGMENTED_JOINTS:
                 dash_jump_enabled = true; // enable dash jumping
+                break;
+
+            case EquipmentType.WEAK_POINT_ANALYSER:
+                give_weak_point_buff = true; // enable close quarters damage buff
                 break;
 
             default:
