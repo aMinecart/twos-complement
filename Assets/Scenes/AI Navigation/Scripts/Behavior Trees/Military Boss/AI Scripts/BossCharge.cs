@@ -32,6 +32,8 @@ public class BossCharge
 
     private bool hasHitPlayer;
 
+    private float originalStoppingDistance;
+
     public bool IsActive =>
         currentState != ChargeState.Idle;
 
@@ -93,6 +95,7 @@ public class BossCharge
 
         chargeTarget = hit.position;
         hasHitPlayer = false;
+        originalStoppingDistance = agent.stoppingDistance;
 
         currentState = ChargeState.WindUp;
         stateTimer = windUpTime;
@@ -157,6 +160,10 @@ public class BossCharge
         previousPosition = boss.transform.position;
 
         agent.speed = chargeSpeed;
+
+        // Allow the boss to get close enough to hit the player
+        agent.stoppingDistance = 0.2f;
+
         agent.isStopped = false;
         agent.updateRotation = false;
 
@@ -311,6 +318,14 @@ public class BossCharge
 
         playerHealth.TakeDamage(chargeDamage);
 
+        // Knock player away from the charge impact
+        Knockback.Apply(
+            playerHealth,
+            closestPoint,
+            10f,
+            2f
+        );
+
         Debug.Log(
             "Military Boss: Charge hit player for " +
             chargeDamage + " damage."
@@ -321,6 +336,8 @@ public class BossCharge
     {
         boss.StopMovement();
 
+        // Restore normal movement settings
+        agent.stoppingDistance = originalStoppingDistance;
         agent.speed = boss.EnragedSpeed;
 
         currentState = ChargeState.Recovery;
@@ -373,12 +390,19 @@ public class BossCharge
 
     public void Cancel()
     {
+        bool wasActive = IsActive;
+
         currentState = ChargeState.Idle;
 
         boss.StopMovement();
 
         if (agent != null)
         {
+            if (wasActive)
+            {
+                agent.stoppingDistance = originalStoppingDistance;
+            }
+
             agent.speed = boss.EnragedSpeed;
             agent.updateRotation = true;
         }

@@ -55,6 +55,9 @@ public class WeaponUnlockPickup : Pickup
             if (weapon.WeaponModel != null)
                 weapon.WeaponModel.SetActive(false);
 
+            // Assign the unlocked weapon to an available hotbar slot
+            manager.EquipWeapon(weapon);
+
             Debug.Log("Weapon unlocked: " + weaponId);
             return true;
         }
