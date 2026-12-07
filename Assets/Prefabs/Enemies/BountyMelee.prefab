@@ -52,7 +52,7 @@ GameObject:
   - component: {fileID: 4920188742755974606}
   m_Layer: 0
   m_Name: BountyMelee
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -219,6 +219,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthTracker
   maxHealth: 100
+  allowLifesteal: 0
+  lifestealScaling: 0.13
 --- !u!114 &8670689896560735035
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -232,6 +234,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeWeapon
   weaponId: bounty_melee
+  ownedAtStart: 1
   damage: 10
   fireRate: 2.5
   range: 3
@@ -240,6 +243,7 @@ MonoBehaviour:
   weaponModel: {fileID: 0}
   weaponAnimation: {fileID: 0}
   weaponSound: {fileID: 0}
+  sceneCam: {fileID: 0}
 --- !u!114 &6184150075897529522
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -266,7 +270,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc116301ce3114e70bf8a1fc6bab3c32, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDeath
-  basePickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
+  BossArenaWalls: {fileID: 0}
+  BossArenaColliders: {fileID: 0}
+  teleporter: {fileID: 0}
+  buffPickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
+  equipmentPickupPrefab: {fileID: -3027546301303770485, guid: a7cc886a1f1dfbf49ba39ae05549247f, type: 3}
   deathAnimationDuration: 2.4
 --- !u!1001 &5131026631255486120
 PrefabInstance:

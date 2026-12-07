@@ -8,6 +8,9 @@ public class HealthTracker : MonoBehaviour
     private float damageResist = 0.0f;
     public bool isDead { get; private set; } = false;
 
+    [SerializeField] private bool allowLifesteal = false;
+    [SerializeField] private float lifestealScaling = 0.13f;
+
     // Allows other scripts to read health without modifying it directly
     public float CurrentHealth => currentHealth;
     public float MaxHealth => maxHealth;
@@ -36,7 +39,7 @@ public class HealthTracker : MonoBehaviour
         if (isDead || damage <= 0f) return;
         currentHealth = MathF.Max(currentHealth - damage * (1 - damageResist), 0f);
 
-        //Debug.Log("Took " + damage + " damage. Health: " + currentHealth);
+        Debug.Log("Took " + damage + " damage. Health: " + currentHealth);
 
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
 
@@ -57,6 +60,22 @@ public class HealthTracker : MonoBehaviour
         Debug.Log(gameObject.name + " healed. Health: " + currentHealth);
 
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
+    }
+
+    // special heal function for lifesteal healing (i.e. regen from damage dealt)
+    public void RequestLifesteal(float healthAmount)
+    {
+        if (!allowLifesteal)
+        {
+            return;
+        }
+
+        Heal(healthAmount * lifestealScaling);
+    }
+
+    public void EnableLifesteal()
+    {
+        allowLifesteal = true;
     }
 
     public void AddMaxHealth(int amount, bool healForAmount = true)

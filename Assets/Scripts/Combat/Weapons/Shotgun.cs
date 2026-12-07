@@ -15,7 +15,7 @@ public class Shotgun : RangedWeapon
         currentAmmo--;
         Debug.Log("Shotgun Ammo: " + currentAmmo + "/" + magazineSize);
 
-        WeaponComponents.FireSprayHitscan(
+        float damageDealt = WeaponComponents.FireSprayHitscan(
             firingOriginTransform,
             ownerHealth,
             damage,
@@ -23,5 +23,11 @@ public class Shotgun : RangedWeapon
             pelletCount,
             spreadAngle
         );
+
+        // submit request to owner health for regeneration based on damage dealt
+        if (damageDealt > 0)
+        {
+            ownerHealth.RequestLifesteal(damageDealt);
+        }
     }
 }
