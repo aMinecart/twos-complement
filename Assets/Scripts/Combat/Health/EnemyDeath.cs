@@ -98,7 +98,7 @@ public class EnemyDeath : MonoBehaviour
         // Signal to the player that an enemy has died
         if (PlayerReference.Instance != null)
         {
-            PlayerReference.Instance.InvokeEnemyDied();
+            PlayerReference.InvokeEnemyDied();
         }
 
         // Increase global heat value

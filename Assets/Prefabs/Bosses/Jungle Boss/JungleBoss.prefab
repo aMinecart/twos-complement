@@ -5730,7 +5730,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 34585d1aeb0db41d1b01fe1477920cb6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthTracker
-  maxHealth: 1500
+  maxHealth: 800
   allowLifesteal: 0
   lifestealScaling: 0.13
 --- !u!114 &9013981260946012786
