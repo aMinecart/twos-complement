@@ -5328,6 +5328,10 @@ PrefabInstance:
       propertyPath: warningIcon
       value: 
       objectReference: {fileID: 6525758376874777917, guid: 671ae4f32e1e7294896690afe6604e3e, type: 3}
+    - target: {fileID: 2465718110436764638, guid: c64f8908e25c1a64cafa9654184da894, type: 3}
+      propertyPath: warningDistance
+      value: 150
+      objectReference: {fileID: 0}
     - target: {fileID: 2527617667301959907, guid: c64f8908e25c1a64cafa9654184da894, type: 3}
       propertyPath: m_LocalScale.x
       value: 2
