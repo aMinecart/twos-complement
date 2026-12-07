@@ -8,6 +8,7 @@ public class MilitaryBossTree : TreeSetup
 {
     [Header("Commander Settings")]
     [SerializeField] private float minimumCombatDistance = 8f;
+    [SerializeField] private float preferredCombatDistance = 15f;
     [SerializeField] private float playerAimHeight = 1f;
 
     [Header("Enraged -> Claw Settings")]
@@ -57,6 +58,7 @@ public class MilitaryBossTree : TreeSetup
                 new BossCommanderTask(
                     boss,
                     minimumCombatDistance,
+                    preferredCombatDistance,
                     playerAimHeight
                 )
             }),

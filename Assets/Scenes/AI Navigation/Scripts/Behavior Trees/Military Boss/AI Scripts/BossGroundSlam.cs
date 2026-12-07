@@ -164,6 +164,14 @@ public class BossGroundSlam
 
         playerHealth.TakeDamage(slamDamage);
 
+        // Push player outward and upward from the impact
+        Knockback.Apply(
+            playerHealth,
+            boss.transform.position,
+            8f,
+            4f
+        );
+
         Debug.Log(
             "Military Boss: Ground slam hit player for " +
             slamDamage + " damage."

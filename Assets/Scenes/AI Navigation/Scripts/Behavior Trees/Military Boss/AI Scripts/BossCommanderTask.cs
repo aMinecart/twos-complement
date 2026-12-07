@@ -11,6 +11,7 @@ public class BossCommanderTask : Node
     private readonly NavMeshAgent agent;
 
     private readonly float minimumDistance;
+    private readonly float preferredDistance;
     private readonly float aimHeight;
 
     // Alternate between burst and suppression whenever possible
@@ -25,16 +26,20 @@ public class BossCommanderTask : Node
     public BossCommanderTask(
         MilitaryBossController boss,
         float minimumDistance,
+        float preferredDistance,
         float aimHeight)
     {
         this.boss = boss;
         this.minimumDistance = minimumDistance;
+        this.preferredDistance = Mathf.Max(
+            minimumDistance + 1f,
+            preferredDistance
+        );
         this.aimHeight = aimHeight;
 
         rifle = boss.PlasmaRifle;
         agent = boss.Agent;
     }
-
     public override NodeState Evaluate()
     {
         if (!boss.CanAct ||
@@ -71,9 +76,17 @@ public class BossCommanderTask : Node
             MoveTowardsPlayer(player);
             return NodeState.RUNNING;
         }
+        else if (distance > preferredDistance)
+        {
+            ApproachPlayer(player);
+        }
         else
         {
-            boss.StopMovement();
+            // Keep moving sideways while within combat distance
+            if (!StrafeAroundPlayer(player))
+            {
+                boss.StopMovement();
+            }
         }
 
         AimAtPlayer(player);
@@ -175,6 +188,36 @@ public class BossCommanderTask : Node
         if (!MoveTo(player.position))
         {
             boss.StopMovement();
+        }
+    }
+
+    private void ApproachPlayer(Transform player)
+    {
+        Vector3 direction =
+            player.position - boss.transform.position;
+
+        direction.y = 0f;
+
+        if (direction.sqrMagnitude < 0.001f)
+        {
+            boss.StopMovement();
+            return;
+        }
+
+        // Approach the player without getting too close
+        Vector3 destination =
+            player.position -
+            direction.normalized * (preferredDistance - 2f);
+
+        destination.y = boss.transform.position.y;
+
+        if (!MoveTo(destination))
+        {
+            // Try moving sideways if the direct path is blocked
+            if (!StrafeAroundPlayer(player))
+            {
+                boss.StopMovement();
+            }
         }
     }
 
