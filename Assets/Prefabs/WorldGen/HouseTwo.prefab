@@ -48,9 +48,41 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7029948723529949830, guid: 1528fdb193a4c2a428a2b620e2fb0e49, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -5702882549277563132, guid: 1528fdb193a4c2a428a2b620e2fb0e49, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -3270795531576247667, guid: 1528fdb193a4c2a428a2b620e2fb0e49, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -964845222961048537, guid: 1528fdb193a4c2a428a2b620e2fb0e49, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -954239943887708617, guid: 1528fdb193a4c2a428a2b620e2fb0e49, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 1528fdb193a4c2a428a2b620e2fb0e49, type: 3}
       propertyPath: m_Name
       value: HouseTwo
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 1528fdb193a4c2a428a2b620e2fb0e49, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1378922297957006227, guid: 1528fdb193a4c2a428a2b620e2fb0e49, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8182119983213913207, guid: 1528fdb193a4c2a428a2b620e2fb0e49, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

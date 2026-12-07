@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class CreateBorder : MonoBehaviour
@@ -6,6 +7,7 @@ public class CreateBorder : MonoBehaviour
     public GameObject wall;
     public GameObject wallCollider;
     public GameObject boss;
+    public GameObject bossProtectionCollider;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -25,8 +27,12 @@ public class CreateBorder : MonoBehaviour
             //Disable collider
             gameObject.SetActive(false);
 
+            //Disable collider protecting boss
+            bossProtectionCollider.SetActive(false);
+
             //Activate boss scripts
             boss.GetComponent<JungleBossTree>().enabled = true;
+
         }
     }
 }

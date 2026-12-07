@@ -1,5 +1,6 @@
 using UnityEngine;
-using System; 
+using System;
+using Unity.VisualScripting;
 
 public class HeatController : MonoBehaviour
 {
@@ -7,9 +8,6 @@ public class HeatController : MonoBehaviour
     [Header("Heat Settings")]
     [SerializeField] private float maxHeat = 100f; 
     public float currentHeat = 0f;
-
-    [Header("Cooling")]
-    [SerializeField] private float coolingRate = 0f; 
 
     public static HeatController Instance { get; private set; }
     public event Action<float, float> OnHeatChanged; 
@@ -41,11 +39,7 @@ public class HeatController : MonoBehaviour
     private void Update()
     {
         currentHeat = Mathf.Clamp(currentHeat, 0f, maxHeat); 
-
-        if(heatAddedThisFrame <= 0f)
-        {
-            ChangeHeat(-coolingRate * Time.deltaTime);
-        }
+        //Debug.Log(currentHeat);
         heatAddedThisFrame = 0f; 
     }
 
@@ -58,15 +52,6 @@ public class HeatController : MonoBehaviour
         }
         heatAddedThisFrame += amount; 
         ChangeHeat(amount); 
-    }
-
-    public void CoolDown(float amount)
-    {
-        if(amount <= 0f)
-        {
-            return; 
-        }
-        ChangeHeat(-amount); 
     }
 
     public void SetHeat(float amount)
