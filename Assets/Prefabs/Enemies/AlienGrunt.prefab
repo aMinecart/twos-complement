@@ -50,9 +50,9 @@ GameObject:
   - component: {fileID: 8670689896560735035}
   - component: {fileID: 6184150075897529522}
   - component: {fileID: 4920188742755974606}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: AlienGrunt
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -219,6 +219,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthTracker
   maxHealth: 100
+  allowLifesteal: 0
+  lifestealScaling: 0.13
 --- !u!114 &8670689896560735035
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -232,6 +234,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeWeapon
   weaponId: alien_melee
+  ownedAtStart: 1
   damage: 10
   fireRate: 2.5
   range: 3

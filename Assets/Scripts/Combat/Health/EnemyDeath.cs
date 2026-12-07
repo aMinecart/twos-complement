@@ -67,12 +67,15 @@ public class EnemyDeath : MonoBehaviour
         // Create explosion on death if requested 
         if (GameManager.explodeOnDeath)
         {
-            Collider[] hitEnemies = Physics.OverlapSphere(transform.position,
-                                                          transform.lossyScale.magnitude * explodeOnDeathRadiusModifier, 
-                                                          LayerMask.GetMask("Enemies"));
+            Collider[] hitEnemies = Physics.OverlapSphere(transform.position, transform.lossyScale.magnitude * explodeOnDeathRadiusModifier);
 
             foreach (Collider collider in hitEnemies)
             {
+                if (!(collider.CompareTag("Enemy") || collider.CompareTag("Boss")))
+                {
+                    continue;
+                }
+
                 HealthTracker enemyHealth = collider.gameObject.GetComponentInChildren<HealthTracker>();
                 if (enemyHealth != null)
                 {

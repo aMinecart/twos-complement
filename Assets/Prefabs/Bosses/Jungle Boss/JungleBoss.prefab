@@ -5284,7 +5284,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3062584697564575620}
-  m_Layer: 8
+  m_Layer: 9
   m_Name: JungleBoss
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5731,6 +5731,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthTracker
   maxHealth: 1500
+  allowLifesteal: 0
+  lifestealScaling: 0.13
 --- !u!114 &9013981260946012786
 MonoBehaviour:
   m_ObjectHideFlags: 0
