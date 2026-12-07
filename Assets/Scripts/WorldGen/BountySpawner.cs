@@ -20,6 +20,9 @@ public class BountySpawner : MonoBehaviour
         SpawnBounty(prefab1, mazeGen, heights);
         SpawnBounty(prefab2, mazeGen, heights);
         SpawnBounty(prefab3, mazeGen, heights);
+        SpawnBounty(prefab1, mazeGen, heights);
+        SpawnBounty(prefab2, mazeGen, heights);
+        SpawnBounty(prefab3, mazeGen, heights);
     }
 
     void SpawnBounty(GameObject prefab, int[,] mazeGen, float[,] heights)

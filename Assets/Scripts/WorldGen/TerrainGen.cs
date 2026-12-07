@@ -139,7 +139,7 @@ public class TerrainGen : MonoBehaviour
             {
                 PatrolSpawner patrol_spawner = transform.parent.GetComponentInChildren<PatrolSpawner>();
                 float[] plr_pos = {player.position.x, player.position.z};
-                patrol_spawner.SpawnPatrol(mazeGen, heights, 60f/heat, plr_pos);
+                patrol_spawner.SpawnPatrol(mazeGen, heights, 20f+60f/heat, plr_pos);
 
                 time_last = Time.time;
             }
