@@ -361,7 +361,7 @@ public class MovementController : MonoBehaviour
         // print($"speed: {rb.linearVelocity.magnitude}, velocity: {rb.linearVelocity}");
         // print($"acceleration this frame: {rb.linearVelocity.ToXZVector2().magnitude - oldSpeed}");
         // print($"grounded: {grounded}, in crouch: {inCrouch}, in dash: {inDash}, in slide: {inSlide}");
-         print($"sliding worth it: {rb.linearVelocity.magnitude > playerStats.max_move_speed}");
+        // print($"sliding worth it: {rb.linearVelocity.magnitude > playerStats.max_move_speed}");
         // print($"current energy: {currEnergy}, current max speed {playerStats.max_move_speed}");
     }
 

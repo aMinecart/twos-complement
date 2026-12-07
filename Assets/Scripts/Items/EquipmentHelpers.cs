@@ -9,22 +9,22 @@ public enum EquipmentType
     SIPHONER = 3, // heal on enemy hit
     REINFORCEMENT_CIRCUIT = 4, // energy and speed on kill
     AUGMENTED_JOINTS = 5, // enable dash-jump
-    CLOSE_QUARTERS = 6,
-    SPLIT_SHOT = 7,
-    RICOCHET = 8,
-    PENETRATING_AMMO = 9
+    WEAK_POINT_ANALYSER = 6,
+    //SPLIT_SHOT = 7,
+    //RICOCHET = 8,
+    //PENETRATING_AMMO = 9
 }
 
 public class EquipmentHelpers 
 {
     public static readonly HashSet<EquipmentType> retrivedItems = new HashSet<EquipmentType>();
     public static readonly EquipmentType[] equipmentOptions = new EquipmentType[] {
-        //EquipmentType.ENERGY_SURGER,
-        //EquipmentType.VOLATILE_AMMO,
-        //EquipmentType.SIPHONER,
-        //EquipmentType.REINFORCEMENT_CIRCUIT,
-        //EquipmentType.AUGMENTED_JOINTS,
-        EquipmentType.CLOSE_QUARTERS,
+        EquipmentType.ENERGY_SURGER,
+        EquipmentType.VOLATILE_AMMO,
+        EquipmentType.SIPHONER,
+        EquipmentType.REINFORCEMENT_CIRCUIT,
+        EquipmentType.AUGMENTED_JOINTS,
+        EquipmentType.WEAK_POINT_ANALYSER
     };
 
     public static T GetRandWithExclusions<T>(Random randGen, T[] options, ISet<T> disallowed)

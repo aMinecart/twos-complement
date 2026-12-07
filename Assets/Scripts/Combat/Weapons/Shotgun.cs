@@ -21,7 +21,8 @@ public class Shotgun : RangedWeapon
             damage,
             range,
             pelletCount,
-            spreadAngle
+            spreadAngle,
+            closeRangeBuffed: ownerStats != null && ownerStats.give_weak_point_buff
         );
 
         // submit request to owner health for regeneration based on damage dealt

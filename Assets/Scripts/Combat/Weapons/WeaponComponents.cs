@@ -6,7 +6,10 @@ using UnityEngine;
 
 public static class WeaponComponents
 {
-    public static float FireSingleHitscan(Transform origin, HealthTracker ownerHealth, float damage, float range)
+    public static readonly float closeRangeCutoff = 5.0f;
+    public static readonly float closeRangePercentBonus = 1.4f;
+
+    public static float FireSingleHitscan(Transform origin, HealthTracker ownerHealth, float damage, float range, bool closeRangeBuffed = false)
     {
         float damageDealt = 0.0f;
 
@@ -39,8 +42,17 @@ public static class WeaponComponents
             // Damge only the target 
             if (targetHealth != null)
             {
-                targetHealth.TakeDamage(damage);
-                damageDealt += damage;
+                float finalDamage = damage;
+
+                // check if the attack should recieve a close range damage bonus
+                if (closeRangeBuffed &&
+                    Vector3.Distance(ownerHealth.transform.position, targetHealth.transform.position) < closeRangeCutoff)
+                {
+                    finalDamage *= closeRangePercentBonus;
+                }
+
+                targetHealth.TakeDamage(finalDamage);
+                damageDealt += finalDamage;
             }
 
             // Stop at first non-owner collider 
@@ -50,7 +62,7 @@ public static class WeaponComponents
         return damageDealt;
     }
 
-    public static float FireSprayHitscan(Transform origin, HealthTracker ownerHealth, float damage, float range, int palletCount, float spreadAngle)
+    public static float FireSprayHitscan(Transform origin, HealthTracker ownerHealth, float damage, float range, int palletCount, float spreadAngle, bool closeRangeBuffed = false)
     {
         float damageDealt = 0.0f;
 
@@ -90,12 +102,21 @@ public static class WeaponComponents
                 {
                     continue;
                 }
-                
+
                 // Damage only the target 
                 if (targetHealth != null)
                 {
-                    targetHealth.TakeDamage(damage);
-                    damageDealt += damage;
+                    float finalDamage = damage;
+
+                    // check if the attack should recieve a close range damage bonus
+                    if (closeRangeBuffed &&
+                        Vector3.Distance(ownerHealth.transform.position, targetHealth.transform.position) < closeRangeCutoff)
+                    {
+                        finalDamage *= closeRangePercentBonus;
+                    }
+
+                    targetHealth.TakeDamage(finalDamage);
+                    damageDealt += finalDamage;
                 }
 
                 // Stop at first non-owner collider

@@ -19,7 +19,8 @@ public abstract class Weapon : MonoBehaviour
 
     [SerializeField] protected Transform firingOriginTransform; // Where attack starts
     [SerializeField] protected HealthTracker ownerHealth; // Character using weapon
-    [SerializeField] protected GameObject weaponModel; //Model for the weapon
+    [SerializeField] protected StatsManager ownerStats; // Stats for character using weapon
+    [SerializeField] protected GameObject weaponModel; // Model for the weapon
     public GameObject WeaponModel => weaponModel;
     [SerializeField] protected Animation weaponAnimation; //Weapon animation
     public Animation WeaponAnimation => weaponAnimation;
