@@ -917,6 +917,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: UI All-In-One
       objectReference: {fileID: 0}
+    - target: {fileID: 5031540803815587687, guid: 6505860a594c55145820a3701490218b, type: 3}
+      propertyPath: restartScene
+      value: Level 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5172305962159050245, guid: 6505860a594c55145820a3701490218b, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0

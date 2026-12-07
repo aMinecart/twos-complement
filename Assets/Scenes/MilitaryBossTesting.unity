@@ -494,6 +494,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 5850317871984665783, guid: 342ec638fc1434e4e9693886bd9c8ddc, type: 3}
+      propertyPath: 'weapons.Array.data[2]'
+      value: 
+      objectReference: {fileID: 753206538}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -502,6 +506,17 @@ PrefabInstance:
       addedObject: {fileID: 1567372710}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 342ec638fc1434e4e9693886bd9c8ddc, type: 3}
+--- !u!114 &753206538 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2391840875033679818, guid: c71951a051a1eac42a49ac686ec53a94, type: 3}
+  m_PrefabInstance: {fileID: 8338018643832869830}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d55bb8b605dbca409a116ad34e3397b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HeavyPlasmaRifle
 --- !u!4 &804507700 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7228580563444382083, guid: 342ec638fc1434e4e9693886bd9c8ddc, type: 3}
@@ -1682,10 +1697,6 @@ PrefabInstance:
     - target: {fileID: 7087157269946790605, guid: c71951a051a1eac42a49ac686ec53a94, type: 3}
       propertyPath: m_Name
       value: MilitaryBossEnemy
-      objectReference: {fileID: 0}
-    - target: {fileID: 7087157269946790605, guid: c71951a051a1eac42a49ac686ec53a94, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

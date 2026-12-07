@@ -13,29 +13,27 @@ public class MeleeTree : TreeSetup
     public float attackRange;
     public float visionAngle = 45f;
     public float speed = 2f;
+    public float heatRate = 0.25f;
 
     protected override Node SetupTree()
     {
         player = PlayerReference.Instance.gameObject;
 
-        animationController =
-            GetComponent<EnemyAnimationController>();
+        animationController = GetComponent<EnemyAnimationController>();
 
         Node root = new Selector(new List<Node>
         {
             new Sequence(new List<Node>
             {
-                new CheckInMeleeRange(
-                    player, gameObject, attackRange),
-
+                new CheckInMeleeRange(player, gameObject, attackRange),
+                new AddHeat(heatRate),
                 new TaskAttack(gameObject, player),
             }),
 
             new Sequence(new List<Node>
             {
-                new CheckCanSee(
-                    player, gameObject, visionRange, visionAngle),
-
+                new CheckCanSee(player, gameObject, visionRange, visionAngle),
+                 new AddHeat(heatRate),
                 new TaskWalkTowards(gameObject, player, speed),
             }),
 

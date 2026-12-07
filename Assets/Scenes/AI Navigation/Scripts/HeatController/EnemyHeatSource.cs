@@ -43,16 +43,5 @@ public class NewMonoBehaviourScript : MonoBehaviour
         Gizmos.color = Color.red; 
         Gizmos.DrawWireSphere(transform.position, detectionRadius); 
     }
-
-    /*public void EnemyDefeated()
-    {
-        
-    }*/
-
-
-    /*
-    TODO: when player fires gun increase heat a little etc
-    */
-
 }
 

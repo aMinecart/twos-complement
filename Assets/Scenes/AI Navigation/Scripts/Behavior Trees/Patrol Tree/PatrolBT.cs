@@ -11,6 +11,7 @@ public class PatrolBT : TreeSetup
     public float visionRange;
     public float attackRange;
     public float visionAngle = 45f;
+    public float heatRate = 0.25f;
 
     public float speed = 2f;
 
@@ -22,18 +23,21 @@ public class PatrolBT : TreeSetup
             new Sequence(new List<Node>
             {
                 new CheckRangedTooClose(player, gameObject, runDistance),
+                new AddHeat(heatRate),
                 new TaskRunAway(player, gameObject, runDistance),
             }),
 
             new Sequence(new List<Node>
             {
                 new CheckCanShoot(player, gameObject, attackRange),
+                new AddHeat(heatRate),
                 new TaskAttack(gameObject, player),
             }),
 
             new Sequence(new List<Node>
             {
                 new CheckCanSee(player, gameObject, visionRange, visionAngle),
+                new AddHeat(heatRate),
                 new TaskWalkTowards(gameObject, player, speed),
             }),
 
