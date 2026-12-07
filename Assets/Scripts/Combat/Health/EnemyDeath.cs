@@ -4,6 +4,8 @@ using UnityEngine;
 [RequireComponent(typeof(HealthTracker))]
 public class EnemyDeath : MonoBehaviour
 {
+    private static readonly float explodeOnDeathRadiusModifier = 1.5f;
+
     [Header("For Bosses")]
     public GameObject BossArenaWalls;
     public GameObject BossArenaColliders;
@@ -12,8 +14,10 @@ public class EnemyDeath : MonoBehaviour
     private EnemyAnimationController animationController;
 
     [Header("Other")]
-    [SerializeField] private BuffPickup basePickupPrefab;
+    [SerializeField] private BuffPickup buffPickupPrefab;
+    [SerializeField] private EquipmentPickup equipmentPickupPrefab;
     [SerializeField] private float deathAnimationDuration = 5.6f;
+    private float proportionDamageOnExplode = 0.4f;
 
     void Awake()
     {
@@ -37,16 +41,51 @@ public class EnemyDeath : MonoBehaviour
     private void HandleDeath()
     {
         // Spawn random buff at enemy location
-        if(basePickupPrefab != null)
+        if (buffPickupPrefab != null)
         {
             BuffPickup.CreateRandBuffPickup(
                 GameManager.rng,
-                basePickupPrefab,
+                buffPickupPrefab,
+                transform.position
+            );
+        }
+        else
+        {
+            Debug.LogError($"Enemy {name} lacks a buff base object. Please assign its prefab a base for buffPickupPrefab");
+        }
+
+        // Spawn random equipment at enemy location (if available)
+        if (equipmentPickupPrefab != null)
+        {
+            EquipmentPickup.CreateRandEquipmentPickup(
+                GameManager.rng,
+                equipmentPickupPrefab,
                 transform.position
             );
         }
 
-        if(gameObject.tag == "Boss")
+        // Create explosion on death if requested 
+        if (GameManager.explodeOnDeath)
+        {
+            Collider[] hitEnemies = Physics.OverlapSphere(transform.position, transform.lossyScale.magnitude * explodeOnDeathRadiusModifier);
+
+            foreach (Collider collider in hitEnemies)
+            {
+                if (!(collider.CompareTag("Enemy") || collider.CompareTag("Boss")))
+                {
+                    continue;
+                }
+
+                HealthTracker enemyHealth = collider.gameObject.GetComponentInChildren<HealthTracker>();
+                if (enemyHealth != null)
+                {
+                    // deal percentage of this enemy's max health as damage to any hit enemies
+                    enemyHealth.TakeDamage(this.health.MaxHealth * proportionDamageOnExplode);
+                }
+            }
+        }
+        
+        if (gameObject.CompareTag("Boss"))
         {
             if(BossArenaWalls != null) BossArenaWalls.SetActive(false);
             if(BossArenaColliders != null) BossArenaColliders.SetActive(false);
@@ -54,6 +93,12 @@ public class EnemyDeath : MonoBehaviour
             //TODO: Spawn Weapon Here
             Destroy(gameObject);
             return;
+        }
+
+        // Signal to the player that an enemy has died
+        if (PlayerReference.Instance != null)
+        {
+            PlayerReference.Instance.InvokeEnemyDied();
         }
 
         // Increase global heat value
@@ -90,5 +135,11 @@ public class EnemyDeath : MonoBehaviour
         // Play death animation before removing the enemy
         animationController.PlayDeath();
         Destroy(gameObject, deathAnimationDuration);
+    }
+
+    void OnDrawGizmosSelected()
+    {
+        Gizmos.color = new Color(1, 1, 1, 0.5f);
+        Gizmos.DrawSphere(transform.position, transform.lossyScale.magnitude * explodeOnDeathRadiusModifier);
     }
 }

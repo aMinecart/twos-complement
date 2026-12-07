@@ -2,15 +2,19 @@ using UnityEngine;
 
 public class EquipmentPickup : Pickup
 {
-    [SerializeField] private Equipment equipment;
+    [SerializeField] private EquipmentType equipment;
 
-    public static EquipmentPickup CreateRandEquipmentPickup(System.Random randGen, BuffPickup basePrefab, Vector3 position)
+    public static EquipmentPickup CreateRandEquipmentPickup(System.Random randGen, EquipmentPickup basePrefab, Vector3 position)
     {
-        return null;
+        // create new equipment pickup using random system
+        EquipmentPickup pickup = Instantiate(basePrefab, position, Quaternion.identity);
+        pickup.equipment = EquipmentHelpers.GetNextEquipmentManaged(randGen);
+
+        return pickup;
     }
 
     protected override void RegisterPickup(PlayerInventory inventory)
     {
-        inventory.equipmentManager.RegisterEquipment(equipment);
+        inventory.statsManager.RegisterEquipment(equipment);
     }
 }

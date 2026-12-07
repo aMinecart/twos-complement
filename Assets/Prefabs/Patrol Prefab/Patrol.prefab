@@ -18,7 +18,7 @@ GameObject:
   - component: {fileID: 3854441509634134301}
   m_Layer: 0
   m_Name: Patrol Two Shooter
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -103,6 +103,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthTracker
   maxHealth: 100
+  allowLifesteal: 0
+  lifestealScaling: 0.13
 --- !u!114 &7813152286708415464
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -118,7 +120,8 @@ MonoBehaviour:
   BossArenaWalls: {fileID: 0}
   BossArenaColliders: {fileID: 0}
   teleporter: {fileID: 0}
-  basePickupPrefab: {fileID: 0}
+  buffPickupPrefab: {fileID: 0}
+  equipmentPickupPrefab: {fileID: 0}
   deathAnimationDuration: 5.6
 --- !u!114 &3608170587118618944
 MonoBehaviour:
@@ -133,6 +136,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlasmaGun
   weaponId: 
+  ownedAtStart: 1
   damage: 25
   fireRate: 0.5
   range: 30
@@ -247,7 +251,7 @@ GameObject:
   - component: {fileID: 2415771987575182676}
   m_Layer: 0
   m_Name: Patrol One Shooter
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -333,6 +337,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthTracker
   maxHealth: 100
+  allowLifesteal: 0
+  lifestealScaling: 0.13
 --- !u!114 &924677696122271360
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -348,7 +354,8 @@ MonoBehaviour:
   BossArenaWalls: {fileID: 0}
   BossArenaColliders: {fileID: 0}
   teleporter: {fileID: 0}
-  basePickupPrefab: {fileID: 0}
+  buffPickupPrefab: {fileID: 0}
+  equipmentPickupPrefab: {fileID: 0}
   deathAnimationDuration: 5.6
 --- !u!114 &5290603007356698787
 MonoBehaviour:
@@ -363,6 +370,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlasmaGun
   weaponId: 
+  ownedAtStart: 1
   damage: 25
   fireRate: 0.5
   range: 30

@@ -47,7 +47,7 @@ public class HeatBarUI : MonoBehaviour
         if(heatPercentageText != null)
         {
             int displayedPercentage = Mathf.RoundToInt(percentage * 100f);
-            Debug.Log(displayedPercentage.ToString() + "%");
+            //Debug.Log(displayedPercentage.ToString() + "%");
             heatPercentageText.text = displayedPercentage.ToString() + "%"; 
         }
     }

@@ -880,6 +880,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3231227770391184667, guid: c9ffa0823a189cf419c61e22507afd05, type: 3}
+      propertyPath: restartScene
+      value: Level 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3231227770391184667, guid: c9ffa0823a189cf419c61e22507afd05, type: 3}
       propertyPath: deleteSaveOnDeath
       value: 0
       objectReference: {fileID: 0}

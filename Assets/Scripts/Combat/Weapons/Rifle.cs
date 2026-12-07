@@ -9,15 +9,20 @@ public class Rifle : RangedWeapon
     protected override void Shoot()
     {
         currentAmmo--;
-
         Debug.Log("Rifle Ammo: " + currentAmmo + "/" + magazineSize);
 
         // Shoot a ray forward from the firing origin
-        WeaponComponents.FireSingleHitscan(
+        float damageDealt = WeaponComponents.FireSingleHitscan(
             firingOriginTransform,
             ownerHealth,
             damage,
             range
         );
+
+        // submit request to owner health for regeneration based on damage dealt
+        if (damageDealt > 0)
+        {
+            ownerHealth.RequestLifesteal(damageDealt);
+        }
     }
 }

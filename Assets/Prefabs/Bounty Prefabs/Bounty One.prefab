@@ -141,12 +141,11 @@ GameObject:
   - component: {fileID: 837779851038279820}
   - component: {fileID: 8168064432224532320}
   - component: {fileID: 2392744966837656028}
-  - component: {fileID: 2148531013415496895}
   - component: {fileID: 5142242558896567250}
   - component: {fileID: 6504422927427643987}
   m_Layer: 6
   m_Name: Enemy Medium 3
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -293,6 +292,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthTracker
   maxHealth: 100
+  allowLifesteal: 0
+  lifestealScaling: 0.13
 --- !u!114 &8168064432224532320
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -308,7 +309,8 @@ MonoBehaviour:
   BossArenaWalls: {fileID: 0}
   BossArenaColliders: {fileID: 0}
   teleporter: {fileID: 0}
-  basePickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
+  buffPickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
+  equipmentPickupPrefab: {fileID: 0}
   deathAnimationDuration: 5.6
 --- !u!114 &2392744966837656028
 MonoBehaviour:
@@ -323,23 +325,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthTracker
   maxHealth: 100
---- !u!114 &2148531013415496895
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 775433484103805998}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cc116301ce3114e70bf8a1fc6bab3c32, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyDeath
-  BossArenaWalls: {fileID: 0}
-  BossArenaColliders: {fileID: 0}
-  teleporter: {fileID: 0}
-  basePickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
-  deathAnimationDuration: 5.6
+  allowLifesteal: 0
+  lifestealScaling: 0.13
 --- !u!64 &5142242558896567250
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -375,6 +362,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlasmaGun
   weaponId: 
+  ownedAtStart: 1
   damage: 10
   fireRate: 4
   range: 50
@@ -408,7 +396,7 @@ GameObject:
   - component: {fileID: 6427555241979556297}
   m_Layer: 6
   m_Name: Enemy Huge
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -574,6 +562,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthTracker
   maxHealth: 300
+  allowLifesteal: 0
+  lifestealScaling: 0.13
 --- !u!114 &3427427552347205892
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -589,7 +579,8 @@ MonoBehaviour:
   BossArenaWalls: {fileID: 0}
   BossArenaColliders: {fileID: 0}
   teleporter: {fileID: 0}
-  basePickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
+  buffPickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
+  equipmentPickupPrefab: {fileID: -3027546301303770485, guid: a7cc886a1f1dfbf49ba39ae05549247f, type: 3}
   deathAnimationDuration: 5.6
 --- !u!114 &6427555241979556297
 MonoBehaviour:
@@ -604,6 +595,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeWeapon
   weaponId: 
+  ownedAtStart: 1
   damage: 40
   fireRate: 5
   range: 4
@@ -666,12 +658,11 @@ GameObject:
   - component: {fileID: 2358987752502742242}
   - component: {fileID: 5802960482091590555}
   - component: {fileID: 7947848389896640265}
-  - component: {fileID: 7102427331621354432}
   - component: {fileID: 5910390833079588673}
   - component: {fileID: 641434979795027739}
   m_Layer: 6
   m_Name: Enemy Medium 1
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -818,6 +809,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthTracker
   maxHealth: 100
+  allowLifesteal: 0
+  lifestealScaling: 0.13
 --- !u!114 &5802960482091590555
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -833,7 +826,8 @@ MonoBehaviour:
   BossArenaWalls: {fileID: 0}
   BossArenaColliders: {fileID: 0}
   teleporter: {fileID: 0}
-  basePickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
+  buffPickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
+  equipmentPickupPrefab: {fileID: 0}
   deathAnimationDuration: 5.6
 --- !u!114 &7947848389896640265
 MonoBehaviour:
@@ -848,23 +842,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthTracker
   maxHealth: 100
---- !u!114 &7102427331621354432
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2156502060916689431}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cc116301ce3114e70bf8a1fc6bab3c32, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyDeath
-  BossArenaWalls: {fileID: 0}
-  BossArenaColliders: {fileID: 0}
-  teleporter: {fileID: 0}
-  basePickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
-  deathAnimationDuration: 5.6
+  allowLifesteal: 0
+  lifestealScaling: 0.13
 --- !u!64 &5910390833079588673
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -900,6 +879,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlasmaGun
   weaponId: 
+  ownedAtStart: 1
   damage: 10
   fireRate: 4
   range: 50
@@ -930,12 +910,11 @@ GameObject:
   - component: {fileID: 8121823583582434325}
   - component: {fileID: 6431913447827241130}
   - component: {fileID: 4549461308379633561}
-  - component: {fileID: 8767836837792719633}
   - component: {fileID: 5603942540299867378}
   - component: {fileID: 4438271532394046585}
   m_Layer: 6
   m_Name: Enemy Medium 2
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1082,6 +1061,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthTracker
   maxHealth: 100
+  allowLifesteal: 0
+  lifestealScaling: 0.13
 --- !u!114 &6431913447827241130
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1097,7 +1078,8 @@ MonoBehaviour:
   BossArenaWalls: {fileID: 0}
   BossArenaColliders: {fileID: 0}
   teleporter: {fileID: 0}
-  basePickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
+  buffPickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
+  equipmentPickupPrefab: {fileID: 0}
   deathAnimationDuration: 5.6
 --- !u!114 &4549461308379633561
 MonoBehaviour:
@@ -1112,23 +1094,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthTracker
   maxHealth: 100
---- !u!114 &8767836837792719633
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2237078877985285831}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cc116301ce3114e70bf8a1fc6bab3c32, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyDeath
-  BossArenaWalls: {fileID: 0}
-  BossArenaColliders: {fileID: 0}
-  teleporter: {fileID: 0}
-  basePickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
-  deathAnimationDuration: 5.6
+  allowLifesteal: 0
+  lifestealScaling: 0.13
 --- !u!64 &5603942540299867378
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -1164,6 +1131,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlasmaGun
   weaponId: 
+  ownedAtStart: 1
   damage: 10
   fireRate: 4
   range: 50
