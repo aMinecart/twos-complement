@@ -345,6 +345,7 @@ MonoBehaviour:
   range: 30
   firingOriginTransform: {fileID: 5824333298156175718}
   ownerHealth: {fileID: 8270931847555466047}
+  ownerStats: {fileID: 0}
   weaponModel: {fileID: 2713813700465148262}
   weaponAnimation: {fileID: 0}
   weaponSound: {fileID: 0}
@@ -411,6 +412,7 @@ MonoBehaviour:
   range: 30
   firingOriginTransform: {fileID: 5368214426849526863}
   ownerHealth: {fileID: 8270931847555466047}
+  ownerStats: {fileID: 0}
   weaponModel: {fileID: 5878578394528508482}
   weaponAnimation: {fileID: 0}
   weaponSound: {fileID: 0}
@@ -840,7 +842,7 @@ MonoBehaviour:
   BossArenaWalls: {fileID: 0}
   BossArenaColliders: {fileID: 0}
   teleporter: {fileID: 0}
-  buffPickupPrefab: {fileID: 0}
+  buffPickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
   equipmentPickupPrefab: {fileID: 0}
   deathAnimationDuration: 5.6
 --- !u!114 &2360609170087717712
@@ -1054,6 +1056,7 @@ MonoBehaviour:
   range: 3
   firingOriginTransform: {fileID: 7740903736819297312}
   ownerHealth: {fileID: 8270931847555466047}
+  ownerStats: {fileID: 0}
   weaponModel: {fileID: 0}
   weaponAnimation: {fileID: 0}
   weaponSound: {fileID: 0}
