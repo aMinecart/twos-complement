@@ -55,7 +55,7 @@ public class EnemyDeath : MonoBehaviour
         }
 
         // Spawn random equipment at enemy location (if available)
-        if (equipmentPickupPrefab != null && GameManager.rng.Next(2) == 1)
+        if (equipmentPickupPrefab != null && GameManager.rng.Next(3) == 1)
         {
             EquipmentPickup.CreateRandEquipmentPickup(
                 GameManager.rng,
