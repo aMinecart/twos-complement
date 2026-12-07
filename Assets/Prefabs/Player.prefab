@@ -804,7 +804,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HeatController
   maxHeat: 100
   currentHeat: 0
-  coolingRate: 0
 --- !u!1 &5881467348062080138
 GameObject:
   m_ObjectHideFlags: 0
