@@ -46,11 +46,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlasmaGun
   weaponId: PlasmaGun
+  ownedAtStart: 1
   damage: 50
   fireRate: 1
   range: 50
   firingOriginTransform: {fileID: 7228580563444382083}
   ownerHealth: {fileID: -5584147671675708098}
+  ownerStats: {fileID: 8828159628091250056}
   weaponModel: {fileID: 1448229267218270839}
   weaponAnimation: {fileID: 8592971328411172832}
   weaponSound: {fileID: 1810207995300351814}
@@ -105,11 +107,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shotgun
   weaponId: 
+  ownedAtStart: 1
   damage: 10
   fireRate: 2
   range: 30
   firingOriginTransform: {fileID: 7228580563444382083}
   ownerHealth: {fileID: -5584147671675708098}
+  ownerStats: {fileID: 8828159628091250056}
   weaponModel: {fileID: 230437515809197387}
   weaponAnimation: {fileID: 1015416209667969187}
   weaponSound: {fileID: 7591893443018138717}
@@ -848,11 +852,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Pistol
   weaponId: 
+  ownedAtStart: 1
   damage: 10
   fireRate: 0.25
   range: 50
   firingOriginTransform: {fileID: 7228580563444382083}
   ownerHealth: {fileID: -5584147671675708098}
+  ownerStats: {fileID: 8828159628091250056}
   weaponModel: {fileID: 5139240542220629333}
   weaponAnimation: {fileID: 2069041754683406282}
   weaponSound: {fileID: 7885257470137246509}

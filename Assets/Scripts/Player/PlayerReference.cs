@@ -5,7 +5,7 @@ public class PlayerReference : MonoBehaviour
 {
     public static PlayerReference Instance { get; private set; } = null;
 
-    public event Action EnemyDied;
+    public static event Action EnemyDied;
 
     void Awake()
     {
@@ -19,7 +19,7 @@ public class PlayerReference : MonoBehaviour
         Instance = this;
     }
 
-    public void InvokeEnemyDied()
+    public static void InvokeEnemyDied()
     {
         // print($"Is EnemyDied null: {EnemyDied == null}");
         EnemyDied?.Invoke();
