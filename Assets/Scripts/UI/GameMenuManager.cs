@@ -1,4 +1,4 @@
-   using UnityEngine;
+using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
@@ -32,6 +32,11 @@ public class GameMenuManager : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
+        if(IsPaused && Time.timeScale != 0f){
+            Debug.LogWarning("Paused but timeScale = " + Time.timeScale + " , something reset it");
+            Time.timeScale = 0f;
+        }
+        
         if (Keyboard.current == null)
         {
             return; 
