@@ -30,14 +30,14 @@ public class PatrolBT : TreeSetup
             new Sequence(new List<Node>
             {
                 new CheckCanShoot(player, gameObject, attackRange),
-                 new AddHeat(heatRate),
+                new AddHeat(heatRate),
                 new TaskAttack(gameObject, player),
             }),
 
             new Sequence(new List<Node>
             {
                 new CheckCanSee(player, gameObject, visionRange, visionAngle),
-                 new AddHeat(heatRate),
+                new AddHeat(heatRate),
                 new TaskWalkTowards(gameObject, player, speed),
             }),
 

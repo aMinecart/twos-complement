@@ -127,6 +127,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 333524226947225732, guid: 571b95ea7a9946a4c9527def14f19510, type: 3}
+      propertyPath: m_LayerMask.m_Bits
+      value: 63
+      objectReference: {fileID: 0}
     - target: {fileID: 604861848121008991, guid: 571b95ea7a9946a4c9527def14f19510, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
