@@ -28,7 +28,7 @@ public class MovementController : MonoBehaviour
 
     // inputs to collision detection system
     [SerializeField] private LayerMask groundMask;
-    [SerializeField] private float maxGroundDistance = 0.1f;
+    [SerializeField] private float maxGroundDistance = 0.02f;
 
     // relevant player components
     private Rigidbody rb;
@@ -161,6 +161,8 @@ public class MovementController : MonoBehaviour
                     // end dash prematurely
                     timeToDashEnd = 0.0f;
                     StopCoroutine(nameof(HandleDashTimer));
+
+                    print("Dash jump!");
                 }
             }
 
@@ -359,8 +361,8 @@ public class MovementController : MonoBehaviour
         // print($"speed: {rb.linearVelocity.magnitude}, velocity: {rb.linearVelocity}");
         // print($"acceleration this frame: {rb.linearVelocity.ToXZVector2().magnitude - oldSpeed}");
         // print($"grounded: {grounded}, in crouch: {inCrouch}, in dash: {inDash}, in slide: {inSlide}");
-        // print($"sliding worth it: {rb.linearVelocity.magnitude > PlayerPhysics.BASE_MAX_SPEED}");
-        print($"current energy: {currEnergy}, current max speed {playerStats.max_move_speed}");
+         print($"sliding worth it: {rb.linearVelocity.magnitude > playerStats.max_move_speed}");
+        // print($"current energy: {currEnergy}, current max speed {playerStats.max_move_speed}");
     }
 
     private void ShiftComponents(Vector3 offset)

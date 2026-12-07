@@ -37,8 +37,8 @@ public class StatsManager : MonoBehaviour
     public int max_air_jumps { get; private set; } = 1;
     public int max_air_dashes { get; private set; } = 1;
     public bool dash_jump_enabled { get; private set; } = false;
-    public float dash_jump_window_start { get; private set; } = 0.5f;
-    public float dash_jump_window_duration { get; private set; } = 0.35f;
+    public float dash_jump_window_start { get; private set; } = 0.3f;
+    public float dash_jump_window_duration { get; private set; } = 0.3f;
 
     // multiplicative player bonus stats
     public float fire_rate_multiplier { get; private set; } = 1.0f;

@@ -23,7 +23,8 @@ public class EquipmentHelpers
         //EquipmentType.VOLATILE_AMMO,
         //EquipmentType.SIPHONER,
         //EquipmentType.REINFORCEMENT_CIRCUIT,
-        EquipmentType.AUGMENTED_JOINTS,
+        //EquipmentType.AUGMENTED_JOINTS,
+        EquipmentType.CLOSE_QUARTERS,
     };
 
     public static T GetRandWithExclusions<T>(Random randGen, T[] options, ISet<T> disallowed)
