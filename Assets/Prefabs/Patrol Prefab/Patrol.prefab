@@ -18,7 +18,7 @@ GameObject:
   - component: {fileID: 3854441509634134301}
   m_Layer: 0
   m_Name: Patrol Two Shooter
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -89,6 +89,7 @@ MonoBehaviour:
   visionRange: 30
   attackRange: 30
   visionAngle: 20
+  heatRate: 0.25
   speed: 2
 --- !u!114 &8796994254643683880
 MonoBehaviour:
@@ -103,6 +104,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthTracker
   maxHealth: 100
+  allowLifesteal: 0
+  lifestealScaling: 0.13
 --- !u!114 &7813152286708415464
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -118,7 +121,8 @@ MonoBehaviour:
   BossArenaWalls: {fileID: 0}
   BossArenaColliders: {fileID: 0}
   teleporter: {fileID: 0}
-  basePickupPrefab: {fileID: 0}
+  buffPickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
+  equipmentPickupPrefab: {fileID: 0}
   deathAnimationDuration: 5.6
 --- !u!114 &3608170587118618944
 MonoBehaviour:
@@ -133,11 +137,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlasmaGun
   weaponId: 
+  ownedAtStart: 1
   damage: 25
   fireRate: 0.5
   range: 30
   firingOriginTransform: {fileID: 7571684801730082995}
   ownerHealth: {fileID: 8796994254643683880}
+  ownerStats: {fileID: 0}
   weaponModel: {fileID: 0}
   weaponAnimation: {fileID: 0}
   weaponSound: {fileID: 0}
@@ -247,7 +253,7 @@ GameObject:
   - component: {fileID: 2415771987575182676}
   m_Layer: 0
   m_Name: Patrol One Shooter
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -319,6 +325,7 @@ MonoBehaviour:
   visionRange: 30
   attackRange: 30
   visionAngle: 20
+  heatRate: 0.25
   speed: 2
 --- !u!114 &2067019857531141428
 MonoBehaviour:
@@ -333,6 +340,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthTracker
   maxHealth: 100
+  allowLifesteal: 0
+  lifestealScaling: 0.13
 --- !u!114 &924677696122271360
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -348,7 +357,8 @@ MonoBehaviour:
   BossArenaWalls: {fileID: 0}
   BossArenaColliders: {fileID: 0}
   teleporter: {fileID: 0}
-  basePickupPrefab: {fileID: 0}
+  buffPickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
+  equipmentPickupPrefab: {fileID: 0}
   deathAnimationDuration: 5.6
 --- !u!114 &5290603007356698787
 MonoBehaviour:
@@ -363,11 +373,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlasmaGun
   weaponId: 
+  ownedAtStart: 1
   damage: 25
   fireRate: 0.5
   range: 30
   firingOriginTransform: {fileID: 3419803396444802334}
   ownerHealth: {fileID: 2067019857531141428}
+  ownerStats: {fileID: 0}
   weaponModel: {fileID: 0}
   weaponAnimation: {fileID: 0}
   weaponSound: {fileID: 0}
@@ -520,7 +532,7 @@ PrefabInstance:
     - target: {fileID: 2465718110436764638, guid: c64f8908e25c1a64cafa9654184da894, type: 3}
       propertyPath: warningIcon
       value: 
-      objectReference: {fileID: 6525758376874777917, guid: 671ae4f32e1e7294896690afe6604e3e, type: 3}
+      objectReference: {fileID: 8722925825939804757}
     - target: {fileID: 2465718110436764638, guid: c64f8908e25c1a64cafa9654184da894, type: 3}
       propertyPath: warningDistance
       value: 100
@@ -581,6 +593,11 @@ PrefabInstance:
 --- !u!4 &39915131682383755 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2527617667301959907, guid: c64f8908e25c1a64cafa9654184da894, type: 3}
+  m_PrefabInstance: {fileID: 2566533340733607784}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &8722925825939804757 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6525758376874777917, guid: c64f8908e25c1a64cafa9654184da894, type: 3}
   m_PrefabInstance: {fileID: 2566533340733607784}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6408558696583014551

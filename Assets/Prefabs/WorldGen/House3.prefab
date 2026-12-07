@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6527938367149491574}
   - component: {fileID: 2189937736151988346}
   - component: {fileID: 5668755484784736109}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Plane.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -106,7 +106,7 @@ GameObject:
   - component: {fileID: 1415125707569214398}
   - component: {fileID: 2489537350494257563}
   - component: {fileID: 3785093780562780459}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: WallR.002
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -196,7 +196,7 @@ GameObject:
   - component: {fileID: 5347314094362825922}
   - component: {fileID: 3759508832620122011}
   - component: {fileID: 3020517738578633310}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: WallR.003
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -289,7 +289,7 @@ GameObject:
   - component: {fileID: 3422651860758348547}
   - component: {fileID: 1914192004287713162}
   - component: {fileID: 3349960925805817125}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: House3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -443,7 +443,7 @@ GameObject:
   - component: {fileID: 5690110744481935557}
   - component: {fileID: 3552962865231510730}
   - component: {fileID: 3800509204884993466}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: WallR.005
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -533,7 +533,7 @@ GameObject:
   - component: {fileID: 4450174415038065045}
   - component: {fileID: 4752582199476871923}
   - component: {fileID: 3889340810633112426}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: WallR.004
   m_TagString: Untagged
   m_Icon: {fileID: 0}

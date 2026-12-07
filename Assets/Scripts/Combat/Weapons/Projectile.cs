@@ -89,6 +89,9 @@ public class Projectile : MonoBehaviour
         {
             targetHealth.TakeDamage(damage);
             Debug.Log("Projectile hit: " + other.name);
+
+            // submit request to owner health for regeneration based on damage dealt
+            ownerHealth.RequestLifesteal(damage);
         }
 
         // Destroy projectile on impact 

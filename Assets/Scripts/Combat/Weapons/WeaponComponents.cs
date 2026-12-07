@@ -6,10 +6,15 @@ using UnityEngine;
 
 public static class WeaponComponents
 {
-    public static void FireSingleHitscan(Transform origin, HealthTracker ownerHealth, float damage, float range)
+    public static readonly float closeRangeCutoff = 5.0f;
+    public static readonly float closeRangePercentBonus = 1.4f;
+
+    public static float FireSingleHitscan(Transform origin, HealthTracker ownerHealth, float damage, float range, bool closeRangeBuffed = false)
     {
+        float damageDealt = 0.0f;
+
         if (origin == null)
-            return;
+            return damageDealt;
 
         // Shoot a ray forward from firing origin
         RaycastHit[] hits = Physics.RaycastAll(
@@ -30,21 +35,39 @@ public static class WeaponComponents
 
             // Ignore the character using the weapon
             if (targetHealth != null && targetHealth == ownerHealth)
+            {
                 continue;
+            }
 
             // Damge only the target 
             if (targetHealth != null)
-                targetHealth.TakeDamage(damage);
+            {
+                float finalDamage = damage;
+
+                // check if the attack should recieve a close range damage bonus
+                if (closeRangeBuffed &&
+                    Vector3.Distance(ownerHealth.transform.position, targetHealth.transform.position) < closeRangeCutoff)
+                {
+                    finalDamage *= closeRangePercentBonus;
+                }
+
+                targetHealth.TakeDamage(finalDamage);
+                damageDealt += finalDamage;
+            }
 
             // Stop at first non-owner collider 
             break; 
         }
+
+        return damageDealt;
     }
 
-    public static void FireSprayHitscan(Transform origin, HealthTracker ownerHealth, float damage, float range, int palletCount, float spreadAngle)
+    public static float FireSprayHitscan(Transform origin, HealthTracker ownerHealth, float damage, float range, int palletCount, float spreadAngle, bool closeRangeBuffed = false)
     {
+        float damageDealt = 0.0f;
+
         if (origin == null || range <= 0f || palletCount <= 0)
-            return;
+            return damageDealt;
         
         // fires multiple rays in a cone shape to simulate a spray effect
         for (int i = 0; i < palletCount; i++)
@@ -76,16 +99,32 @@ public static class WeaponComponents
 
                 // Ignore character using weapon 
                 if (targetHealth != null && targetHealth == ownerHealth)
+                {
                     continue;
-                
+                }
+
                 // Damage only the target 
                 if (targetHealth != null)
-                    targetHealth.TakeDamage(damage);
+                {
+                    float finalDamage = damage;
+
+                    // check if the attack should recieve a close range damage bonus
+                    if (closeRangeBuffed &&
+                        Vector3.Distance(ownerHealth.transform.position, targetHealth.transform.position) < closeRangeCutoff)
+                    {
+                        finalDamage *= closeRangePercentBonus;
+                    }
+
+                    targetHealth.TakeDamage(finalDamage);
+                    damageDealt += finalDamage;
+                }
 
                 // Stop at first non-owner collider
                 break;
             }
         }
+
+        return damageDealt;
     }
 
     public static void FireProjectile(Transform origin, GameObject projectilePrefab, HealthTracker ownerHealth, float damage, float speed, float range)
@@ -99,6 +138,7 @@ public static class WeaponComponents
             origin.position,
             origin.rotation
         );
+
         // Initialize projectile damage, owner, and movement
         if (projectile.TryGetComponent<Projectile>(out Projectile projectileScript))
         {

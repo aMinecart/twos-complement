@@ -19,7 +19,8 @@ public abstract class Weapon : MonoBehaviour
 
     [SerializeField] protected Transform firingOriginTransform; // Where attack starts
     [SerializeField] protected HealthTracker ownerHealth; // Character using weapon
-    [SerializeField] protected GameObject weaponModel; //Model for the weapon
+    [SerializeField] protected StatsManager ownerStats; // Stats for character using weapon
+    [SerializeField] protected GameObject weaponModel; // Model for the weapon
     public GameObject WeaponModel => weaponModel;
     [SerializeField] protected Animation weaponAnimation; //Weapon animation
     public Animation WeaponAnimation => weaponAnimation;
@@ -31,7 +32,7 @@ public abstract class Weapon : MonoBehaviour
 
     //CROSSHAIR UI 
     public Transform FiringOrigin => firingOriginTransform; 
-    public float Range =>range; 
+    public float Range => range; 
     public virtual CrosshairStyle Style => CrosshairStyle.Cross; 
     public virtual float CrosshairSpreadAngle => 0f; 
     public virtual float CrosshairFireKick => 8f; 
@@ -45,7 +46,10 @@ public abstract class Weapon : MonoBehaviour
     public void Initialize(HealthTracker owner, Transform origin)
     {
         ownerHealth = owner;
-        if(firingOriginTransform == null) firingOriginTransform = origin;
+        if (firingOriginTransform == null)
+        {
+            firingOriginTransform = origin;
+        }
     }
 
     public void ModifyFireRate(float multiplier)

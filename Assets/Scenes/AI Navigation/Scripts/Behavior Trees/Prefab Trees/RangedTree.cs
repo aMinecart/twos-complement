@@ -12,6 +12,7 @@ public class RangedTree : TreeSetup
     public float visionAngle = 45f;
     public float runDistance = 15f;
     public float speed = 2f;
+    public float heatRate = 0.25f;
 
     protected override Node SetupTree()
     {
@@ -21,18 +22,21 @@ public class RangedTree : TreeSetup
             new Sequence(new List<Node>
             {
                 new CheckRangedTooClose(player, gameObject, runDistance),
+                 new AddHeat(heatRate),
                 new TaskRunAway(player, gameObject, runDistance),
             }),
 
             new Sequence(new List<Node>
             {
                 new CheckCanShoot(player, gameObject, attackRange),
+                 new AddHeat(heatRate),
                 new TaskAttack(gameObject, player),
             }),
 
             new Sequence(new List<Node>
             {
                 new CheckCanSee(player, gameObject, visionRange, visionAngle),
+                 new AddHeat(heatRate),
                 new TaskWalkTowards(gameObject, player, speed),
             }),
 

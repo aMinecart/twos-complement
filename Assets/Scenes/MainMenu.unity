@@ -148,7 +148,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8f4d4ea2ce9ddd458355e8f12ddb9f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
-  levelScene: UITesting
+  levelScene: Level 1
   fadeGroup: {fileID: 0}
   fadeTime: 0.6
 --- !u!4 &411222930
