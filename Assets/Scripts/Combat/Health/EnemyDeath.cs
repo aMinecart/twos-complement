@@ -10,6 +10,7 @@ public class EnemyDeath : MonoBehaviour
     public GameObject BossArenaWalls;
     public GameObject BossArenaColliders;
     public GameObject teleporter;
+    public GameObject drop;
     private HealthTracker health;
     private EnemyAnimationController animationController;
 
@@ -90,6 +91,7 @@ public class EnemyDeath : MonoBehaviour
             if(BossArenaWalls != null) BossArenaWalls.SetActive(false);
             if(BossArenaColliders != null) BossArenaColliders.SetActive(false);
             if(teleporter != null) teleporter.GetComponent<TeleporterCode>().enabled = true;
+            if(drop != null) Instantiate(drop, gameObject.transform.position, Quaternion.identity);
             //TODO: Spawn Weapon Here
             Destroy(gameObject);
             return;
