@@ -1,4 +1,4 @@
-# twos-complement
+# Left Astray
 Labyrinths, puzzles, and rouge-likes, oh my!
 
 Starting the game:
@@ -7,10 +7,13 @@ Should simply be able to double click.
 Known Bugs:
 Issues with performance on level one, fourth weapon having no model, and items not saving between levels.
 
-Audio:
+Audio Credits:
 Pistol, Plasma Gun, Explosion: freesoundcommunity on Pixabay (may use for free, simply cannot sell, CC0, license)
 Shotgun, Wine Cork Pop: universfield on Pixabay (may use for free, simply cannot sell, CC0 license)
 Boss Scrape: bfcmusic on Pixabay (may use for free, simply cannot sell, CC0 license)
+
+Image Credits:
+[]
 
 Music by Ethan Hacker:
 - Jungle Stroll
