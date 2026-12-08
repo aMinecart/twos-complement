@@ -189,7 +189,7 @@ MonoBehaviour:
   spawn:
   - {fileID: 1476751439227314640}
   visionRange: 50
-  attackRange: 3
+  attackRange: 4
   visionAngle: 90
   speed: 6
   heatRate: 0.25
@@ -235,6 +235,7 @@ MonoBehaviour:
   BossArenaWalls: {fileID: 0}
   BossArenaColliders: {fileID: 0}
   teleporter: {fileID: 0}
+  drop: {fileID: 0}
   buffPickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
   equipmentPickupPrefab: {fileID: 0}
   deathAnimationDuration: 5.6
@@ -254,7 +255,7 @@ MonoBehaviour:
   ownedAtStart: 1
   damage: 10
   fireRate: 1
-  range: 5
+  range: 6
   firingOriginTransform: {fileID: 0}
   ownerHealth: {fileID: 0}
   ownerStats: {fileID: 0}
@@ -420,7 +421,7 @@ MonoBehaviour:
   spawn:
   - {fileID: 1476751439227314640}
   visionRange: 50
-  attackRange: 3
+  attackRange: 4
   visionAngle: 90
   speed: 6
   heatRate: 0.25
@@ -466,6 +467,7 @@ MonoBehaviour:
   BossArenaWalls: {fileID: 0}
   BossArenaColliders: {fileID: 0}
   teleporter: {fileID: 0}
+  drop: {fileID: 0}
   buffPickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
   equipmentPickupPrefab: {fileID: 0}
   deathAnimationDuration: 5.6
@@ -485,7 +487,7 @@ MonoBehaviour:
   ownedAtStart: 1
   damage: 10
   fireRate: 1
-  range: 5
+  range: 6
   firingOriginTransform: {fileID: 0}
   ownerHealth: {fileID: 0}
   ownerStats: {fileID: 0}
@@ -651,7 +653,7 @@ MonoBehaviour:
   spawn:
   - {fileID: 1476751439227314640}
   visionRange: 50
-  attackRange: 3
+  attackRange: 4
   visionAngle: 90
   speed: 6
   heatRate: 0.25
@@ -697,6 +699,7 @@ MonoBehaviour:
   BossArenaWalls: {fileID: 0}
   BossArenaColliders: {fileID: 0}
   teleporter: {fileID: 0}
+  drop: {fileID: 0}
   buffPickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
   equipmentPickupPrefab: {fileID: 0}
   deathAnimationDuration: 5.6
@@ -716,7 +719,7 @@ MonoBehaviour:
   ownedAtStart: 1
   damage: 10
   fireRate: 1
-  range: 5
+  range: 6
   firingOriginTransform: {fileID: 0}
   ownerHealth: {fileID: 0}
   ownerStats: {fileID: 0}
@@ -944,7 +947,7 @@ MonoBehaviour:
   spawn:
   - {fileID: 1476751439227314640}
   visionRange: 50
-  attackRange: 3
+  attackRange: 4
   visionAngle: 90
   speed: 6
   heatRate: 0.25
@@ -990,8 +993,9 @@ MonoBehaviour:
   BossArenaWalls: {fileID: 0}
   BossArenaColliders: {fileID: 0}
   teleporter: {fileID: 0}
+  drop: {fileID: 0}
   buffPickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
-  equipmentPickupPrefab: {fileID: -3027546301303770485, guid: a7cc886a1f1dfbf49ba39ae05549247f, type: 3}
+  equipmentPickupPrefab: {fileID: 0}
   deathAnimationDuration: 5.6
 --- !u!114 &8069839342330430265
 MonoBehaviour:
@@ -1009,7 +1013,7 @@ MonoBehaviour:
   ownedAtStart: 1
   damage: 10
   fireRate: 1
-  range: 5
+  range: 6
   firingOriginTransform: {fileID: 0}
   ownerHealth: {fileID: 0}
   ownerStats: {fileID: 0}
@@ -1244,7 +1248,7 @@ MonoBehaviour:
   spawn:
   - {fileID: 1476751439227314640}
   visionRange: 50
-  attackRange: 3
+  attackRange: 4
   visionAngle: 90
   speed: 6
   heatRate: 0.25
@@ -1290,6 +1294,7 @@ MonoBehaviour:
   BossArenaWalls: {fileID: 0}
   BossArenaColliders: {fileID: 0}
   teleporter: {fileID: 0}
+  drop: {fileID: 0}
   buffPickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
   equipmentPickupPrefab: {fileID: 0}
   deathAnimationDuration: 5.6
@@ -1309,7 +1314,7 @@ MonoBehaviour:
   ownedAtStart: 1
   damage: 10
   fireRate: 1
-  range: 5
+  range: 6
   firingOriginTransform: {fileID: 0}
   ownerHealth: {fileID: 0}
   ownerStats: {fileID: 0}
@@ -1574,7 +1579,7 @@ MonoBehaviour:
   spawn:
   - {fileID: 1476751439227314640}
   visionRange: 50
-  attackRange: 3
+  attackRange: 4
   visionAngle: 90
   speed: 6
   heatRate: 0.25
@@ -1620,6 +1625,7 @@ MonoBehaviour:
   BossArenaWalls: {fileID: 0}
   BossArenaColliders: {fileID: 0}
   teleporter: {fileID: 0}
+  drop: {fileID: 0}
   buffPickupPrefab: {fileID: 4580489848919454108, guid: b320b3d8ca0f3ab4fbfb787c310ce1e0, type: 3}
   equipmentPickupPrefab: {fileID: 0}
   deathAnimationDuration: 5.6
@@ -1639,7 +1645,7 @@ MonoBehaviour:
   ownedAtStart: 1
   damage: 10
   fireRate: 1
-  range: 5
+  range: 6
   firingOriginTransform: {fileID: 0}
   ownerHealth: {fileID: 0}
   ownerStats: {fileID: 0}
