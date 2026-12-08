@@ -1,5 +1,5 @@
 # Left Astray
-Labyrinths, puzzles, and rouge-likes, oh my!
+A labyrinth-based FPS rouge-like, for Fall 2026 season of CAP4053.
 
 Starting the game:
 Should simply be able to double click.
