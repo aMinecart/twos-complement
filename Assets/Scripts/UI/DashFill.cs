@@ -39,8 +39,8 @@ public class DashFill : MonoBehaviour
 
         dashSlider.value = dashPercent;
 
-        Debug.Log("time to next: " + timeToNextEnergy);
-        Debug.Log("curr energy: " + currEnergy);
+        // Debug.Log("time to next: " + timeToNextEnergy);
+        // Debug.Log("curr energy: " + currEnergy);
 
         //Color of dash
         if(timeToNextEnergy >= energyRechargeRate - 0.6f)

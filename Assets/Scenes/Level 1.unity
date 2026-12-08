@@ -669,7 +669,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 333524226947225732, guid: 571b95ea7a9946a4c9527def14f19510, type: 3}
       propertyPath: m_UseGeometry
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 333524226947225732, guid: 571b95ea7a9946a4c9527def14f19510, type: 3}
       propertyPath: m_LayerMask.m_Bits
