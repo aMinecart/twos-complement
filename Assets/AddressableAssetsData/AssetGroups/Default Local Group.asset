@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Default Local Group
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Default Local Group
+  m_GUID: 450447013cd73954082629cb13fab2e9
+  m_SerializeEntries:
+  - m_GUID: 3813944916a62424ebee0f255b693ce5
+    m_Address: Assets/Models/Items/reinforcement_circuit.mb
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4069994bba7a8f34f996b2675776cdcf
+    m_Address: Assets/Models/Items/energy_surger.mb
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a249c981c88a52442bfe8555880b848f
+    m_Address: Assets/Models/Items/volatile_ammo.mb
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a812dd1d83b09c04a84ede71336ae828
+    m_Address: Assets/Models/Items/weak_point_analyzer.mb
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c2bb1dfb5cb836f46bc5e43699a66264
+    m_Address: Assets/Models/Items/siphoner.mb
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dcb8ba88800a24f44a846cde5c0a8206
+    m_Address: Assets/Models/Items/augmented_joints.mb
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 29057a64f3cdfb6489d2ca4fbd279767, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: e4f6d9097275c874e9063240e160c47b, type: 2}
+    - {fileID: 11400000, guid: 4220f9d99b2841a4585463a1f08e67ea, type: 2}

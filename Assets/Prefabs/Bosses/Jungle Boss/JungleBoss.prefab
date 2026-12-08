@@ -5379,13 +5379,21 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 1.909
       objectReference: {fileID: 0}
+    - target: {fileID: 1485375558105437837, guid: c64f8908e25c1a64cafa9654184da894, type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1698933544581260082, guid: c64f8908e25c1a64cafa9654184da894, type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 2465718110436764638, guid: c64f8908e25c1a64cafa9654184da894, type: 3}
       propertyPath: warningIcon
       value: 
       objectReference: {fileID: 6525758376874777917, guid: 671ae4f32e1e7294896690afe6604e3e, type: 3}
     - target: {fileID: 2465718110436764638, guid: c64f8908e25c1a64cafa9654184da894, type: 3}
       propertyPath: warningDistance
-      value: 150
+      value: 500
       objectReference: {fileID: 0}
     - target: {fileID: 2527617667301959907, guid: c64f8908e25c1a64cafa9654184da894, type: 3}
       propertyPath: m_LocalScale.x
@@ -5439,6 +5447,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2885847135817048494, guid: c64f8908e25c1a64cafa9654184da894, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2980124471323484887, guid: c64f8908e25c1a64cafa9654184da894, type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5643066411714742149, guid: c64f8908e25c1a64cafa9654184da894, type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 5931514609739942825, guid: c64f8908e25c1a64cafa9654184da894, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -5446,6 +5466,14 @@ PrefabInstance:
     - target: {fileID: 6525758376874777917, guid: c64f8908e25c1a64cafa9654184da894, type: 3}
       propertyPath: m_Name
       value: EnemyProxIcon
+      objectReference: {fileID: 0}
+    - target: {fileID: 6525758376874777917, guid: c64f8908e25c1a64cafa9654184da894, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6851065648875085746, guid: c64f8908e25c1a64cafa9654184da894, type: 3}
+      propertyPath: m_Layer
+      value: 5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6202,6 +6230,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TeleporterCode
   interactUI: {fileID: 5577770468159335732}
   nextSceneName: Level 2
+  isFinalExit: 0
 --- !u!65 &2114205163395863836
 BoxCollider:
   m_ObjectHideFlags: 0

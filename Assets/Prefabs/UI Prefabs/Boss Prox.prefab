@@ -454,7 +454,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProximityIcon
   warningIcon: {fileID: 6239208929221204459}
-  warningDistance: 10
+  warningDistance: 500
 --- !u!1 &7598861149647216927
 GameObject:
   m_ObjectHideFlags: 0
