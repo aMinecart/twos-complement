@@ -23,7 +23,7 @@ public class TerrainGen2 : MonoBehaviour
 
     void Start()
     {
-        lvlSeed = GameManager.runSeed;
+        lvlSeed = GameManager.runSeed+1;
         Debug.Log($"lvlSeed: {lvlSeed}");
         Generate();
         
