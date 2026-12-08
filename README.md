@@ -8,6 +8,15 @@ Known Bugs:
 Issues with performance on level one, fourth weapon having no model, and items not saving between levels.
 
 Audio:
-Pistol, Plasma Gun, Explosion: freesoundcommunity (may use for free, simply cannot sell, CC0, license)
-Shotgun, Wine Cork Pop: universfield (may use for free, simply cannot sell, CC0 license)
-Boss Scrape: bfcmusic (may use for free, simply cannot sell, CC0 license)
+Pistol, Plasma Gun, Explosion: freesoundcommunity on Pixabay (may use for free, simply cannot sell, CC0, license)
+Shotgun, Wine Cork Pop: universfield on Pixabay (may use for free, simply cannot sell, CC0 license)
+Boss Scrape: bfcmusic on Pixabay (may use for free, simply cannot sell, CC0 license)
+
+Music by Ethan Hacker:
+- Jungle Stroll
+- Jungle Run
+- Droning March
+- 13
+
+Music available here: https://drive.google.com/drive/folders/1_VlBjwlnsiAWz9YEGh1h0hlGxYLzYX2D?usp=sharing
+
