@@ -9,7 +9,7 @@ public enum EquipmentType
     SIPHONER = 3, // heal on enemy hit
     REINFORCEMENT_CIRCUIT = 4, // energy and speed on kill
     AUGMENTED_JOINTS = 5, // enable dash-jump
-    WEAK_POINT_ANALYSER = 6,
+    WEAK_POINT_ANALYSER = 6, // bonus damage at close range
     //SPLIT_SHOT = 7,
     //RICOCHET = 8,
     //PENETRATING_AMMO = 9
