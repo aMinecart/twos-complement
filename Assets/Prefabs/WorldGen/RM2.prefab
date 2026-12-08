@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 9120852536120092097}
   - component: {fileID: 515317660374344979}
   - component: {fileID: 7877402719503879887}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: RM2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -176,6 +176,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: b6560ec2fa8707c49a189979d8b8fca0, type: 3}
       propertyPath: m_Name
       value: RockMedium2
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: b6560ec2fa8707c49a189979d8b8fca0, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

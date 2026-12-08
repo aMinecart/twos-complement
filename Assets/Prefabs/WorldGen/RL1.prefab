@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 2585650797930731557}
   - component: {fileID: 5078174649977367870}
   - component: {fileID: 7243921182536131498}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: RL1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -176,6 +176,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 3fd9428439fe1d543a08823a2b058872, type: 3}
       propertyPath: m_Name
       value: RockLarge1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 3fd9428439fe1d543a08823a2b058872, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -60,11 +60,11 @@ public class TerrainGen2 : MonoBehaviour
                 float h = HeightFunction(worldX, worldZ, wallGen);
 
                 float endD = Mathf.Sqrt(Mathf.Pow((worldX*450f/2049f)-endX,2f)+Mathf.Pow((worldZ*450f/2049f)-endZ,2f));
-                if(endD<25f) h = 0.25f;
+                if(endD<25f) h = 0.3f;
                 else if (endD<37.5f) 
                 {
                     float intrEnd = intr((endD-25f)/12.5f);
-                    h = intrEnd*h + 0.25f*(1f-intrEnd);
+                    h = intrEnd*h + 0.3f*(1f-intrEnd);
                 }
 
                 heights[z, x] = Mathf.Clamp01(h);
@@ -82,7 +82,7 @@ public class TerrainGen2 : MonoBehaviour
         GenerateTerrainTexture(data, heights, mazeGen);
 
         GameObject endStructure = Instantiate(lvlEnd, transform);
-        endStructure.transform.localPosition = new Vector3(450f*(foundEnd[1]+1f)/(2f*mazeSize+2f), 25f, 450f*(foundEnd[2]+1f)/(2f*mazeSize+2f));
+        endStructure.transform.localPosition = new Vector3(450f*(foundEnd[1]+1f)/(2f*mazeSize+2f), 30f, 450f*(foundEnd[2]+1f)/(2f*mazeSize+2f));
         float end_yaw = 0f;
         if (mazeGen[foundEnd[1]+1,foundEnd[2]]==1) end_yaw = 180f;
         else if (mazeGen[foundEnd[1]-1,foundEnd[2]]==1) end_yaw = 0f;
@@ -130,11 +130,11 @@ public class TerrainGen2 : MonoBehaviour
 
         if(heat>0f)
         {
-            if((Time.time-time_last)>=(30f/Mathf.Pow(heat,2f)))
+            if((Time.time-time_last)>=(5f/Mathf.Pow(heat,2f)))
             {
                 PatrolSpawner patrol_spawner = transform.parent.GetComponentInChildren<PatrolSpawner>();
                 float[] plr_pos = {player.position.x, player.position.z};
-                patrol_spawner.SpawnPatrol(mazeGen, heights, 60f/heat, plr_pos);
+                patrol_spawner.SpawnPatrol(mazeGen, heights, 20f+60f/heat, plr_pos);
 
                 time_last = Time.time;
             }
