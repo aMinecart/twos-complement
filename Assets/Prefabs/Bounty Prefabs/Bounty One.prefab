@@ -536,7 +536,7 @@ MonoBehaviour:
   spawn:
   - {fileID: 1696436875634203640}
   visionRange: 50
-  attackRange: 4
+  attackRange: 5
   visionAngle: 120
   speed: 3
   heatRate: 0.25
@@ -600,8 +600,8 @@ MonoBehaviour:
   weaponId: 
   ownedAtStart: 1
   damage: 40
-  fireRate: 5
-  range: 4
+  fireRate: 4
+  range: 6
   firingOriginTransform: {fileID: 5770607541529891428}
   ownerHealth: {fileID: 0}
   ownerStats: {fileID: 0}

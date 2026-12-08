@@ -192,6 +192,7 @@ MonoBehaviour:
   attackRange: 3
   visionAngle: 90
   speed: 6
+  heatRate: 0.25
 --- !u!114 &4395792771922615989
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -253,9 +254,10 @@ MonoBehaviour:
   ownedAtStart: 1
   damage: 10
   fireRate: 1
-  range: 2
+  range: 5
   firingOriginTransform: {fileID: 0}
   ownerHealth: {fileID: 0}
+  ownerStats: {fileID: 0}
   weaponModel: {fileID: 0}
   weaponAnimation: {fileID: 0}
   weaponSound: {fileID: 0}
@@ -421,6 +423,7 @@ MonoBehaviour:
   attackRange: 3
   visionAngle: 90
   speed: 6
+  heatRate: 0.25
 --- !u!114 &3436056948605420717
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -482,9 +485,10 @@ MonoBehaviour:
   ownedAtStart: 1
   damage: 10
   fireRate: 1
-  range: 2
+  range: 5
   firingOriginTransform: {fileID: 0}
   ownerHealth: {fileID: 0}
+  ownerStats: {fileID: 0}
   weaponModel: {fileID: 0}
   weaponAnimation: {fileID: 0}
   weaponSound: {fileID: 0}
@@ -650,6 +654,7 @@ MonoBehaviour:
   attackRange: 3
   visionAngle: 90
   speed: 6
+  heatRate: 0.25
 --- !u!114 &5099698389435543368
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -711,9 +716,10 @@ MonoBehaviour:
   ownedAtStart: 1
   damage: 10
   fireRate: 1
-  range: 2
+  range: 5
   firingOriginTransform: {fileID: 0}
   ownerHealth: {fileID: 0}
+  ownerStats: {fileID: 0}
   weaponModel: {fileID: 0}
   weaponAnimation: {fileID: 0}
   weaponSound: {fileID: 0}
@@ -941,6 +947,7 @@ MonoBehaviour:
   attackRange: 3
   visionAngle: 90
   speed: 6
+  heatRate: 0.25
 --- !u!114 &466326521912964009
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1002,9 +1009,10 @@ MonoBehaviour:
   ownedAtStart: 1
   damage: 10
   fireRate: 1
-  range: 2
+  range: 5
   firingOriginTransform: {fileID: 0}
   ownerHealth: {fileID: 0}
+  ownerStats: {fileID: 0}
   weaponModel: {fileID: 0}
   weaponAnimation: {fileID: 0}
   weaponSound: {fileID: 0}
@@ -1239,6 +1247,7 @@ MonoBehaviour:
   attackRange: 3
   visionAngle: 90
   speed: 6
+  heatRate: 0.25
 --- !u!114 &7675599456328015374
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1300,9 +1309,10 @@ MonoBehaviour:
   ownedAtStart: 1
   damage: 10
   fireRate: 1
-  range: 4
+  range: 5
   firingOriginTransform: {fileID: 0}
   ownerHealth: {fileID: 0}
+  ownerStats: {fileID: 0}
   weaponModel: {fileID: 0}
   weaponAnimation: {fileID: 0}
   weaponSound: {fileID: 0}
@@ -1567,6 +1577,7 @@ MonoBehaviour:
   attackRange: 3
   visionAngle: 90
   speed: 6
+  heatRate: 0.25
 --- !u!114 &6015669885405875641
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1628,9 +1639,10 @@ MonoBehaviour:
   ownedAtStart: 1
   damage: 10
   fireRate: 1
-  range: 2
+  range: 5
   firingOriginTransform: {fileID: 0}
   ownerHealth: {fileID: 0}
+  ownerStats: {fileID: 0}
   weaponModel: {fileID: 0}
   weaponAnimation: {fileID: 0}
   weaponSound: {fileID: 0}
